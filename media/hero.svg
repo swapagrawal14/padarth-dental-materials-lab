@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Rubber mixing bowl with a spatula">
+<defs><radialGradient id="bg" cx=".5" cy=".2" r="1"><stop offset="0" stop-color="#fdfbf7"/><stop offset=".7" stop-color="#e3ece9"/></radialGradient>
+<linearGradient id="bowl" x1="0" x2="1"><stop offset="0" stop-color="#0b4448"/><stop offset=".45" stop-color="#2f7f84"/><stop offset="1" stop-color="#0b4448"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<ellipse cx="400" cy="470" rx="230" ry="34" fill="#17262a" opacity=".12"/>
+<path d="M170 290h460c0 120-90 180-230 180S170 410 170 290z" fill="url(#bowl)"/>
+<ellipse cx="400" cy="290" rx="230" ry="46" fill="#17262a" opacity=".25"/>
+<ellipse cx="400" cy="294" rx="206" ry="36" fill="#f1ede3"/>
+<ellipse cx="400" cy="290" rx="224" ry="42" fill="none" stroke="#0b4448" stroke-width="10"/>
+<g transform="rotate(32 470 230)"><rect x="440" y="90" width="26" height="150" rx="12" fill="#b4472c"/><path d="M432 240h42l-3 90a18 22 0 0 1-36 0z" fill="#c9ced0"/></g>
+</svg>
