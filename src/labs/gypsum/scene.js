@@ -132,7 +132,7 @@ export function createScene(stage) {
     io && io.disconnect(); ro && ro.disconnect();
     controls && controls.dispose();
     disposables.forEach((d) => d.dispose && d.dispose());
-    if (renderer) { envTex.dispose(); pmrem.dispose(); renderer.dispose(); renderer.domElement.remove(); }
+    if (renderer) { envTex.dispose(); pmrem.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); }
   };
 
   // Glide the camera to look at a point (world coords) at a zoom factor of the fitted distance.
