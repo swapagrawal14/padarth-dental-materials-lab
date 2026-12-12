@@ -5,7 +5,8 @@
   "description": "Padarth - Dental Materials Lab: do the procedure, change the variables, see the consequence. Made by Dr. Swapnil Agrawal.",
   "scripts": {
     "build": "node build.mjs",
-    "dev": "node build.mjs --serve"
+    "dev": "node build.mjs --serve",
+    "test": "node --test"
   },
   "devDependencies": {
     "esbuild": "^0.24.0",
