@@ -29,3 +29,11 @@ No downloaded models are used. Poly Haven and ambientCG have no suitable CC0 den
 ## Sounds
 
 `media/sounds/*.wav` (pour, scrape, hum, chime, buzz) are synthesized from noise and sine waves by `scripts/make-sounds.mjs`. No recordings or samples are used. Released under CC0 by the author of this repository (Dr. Swapnil Agrawal). Freesound was not used because downloads there need a login.
+
+## Illustrations, icons and media
+
+The ten Set icons (`media/icons/`) and the hero illustration are drawn by code in this repository (`scripts/make-icons.mjs`). The demo GIF `docs/media/lab-demo.gif` is built from frames captured from the app itself by `scripts/make-gif.mjs`. Fonts (`fonts/inter.woff2`, `fonts/mono.woff2`) were already in the repository before this change; their licence files are not stored here and should be confirmed by the maintainer.
+
+## What is not CC0
+
+Nothing third-party outside the lists above is bundled. Poly Haven and ambientCG publish their assets as CC0, so no per-asset author is named here for Poly Haven (the asset page lists the individual contributor). Code is under the repository licence.
