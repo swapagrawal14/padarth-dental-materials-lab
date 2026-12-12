@@ -1,0 +1,28 @@
+:root {
+  /* Set colours (AGENTS.md) */
+  --set1: #2f6f73; --set2: #3b5ba5; --set3: #e07a5f; --set4: #c0504d; --set5: #5b4a8a;
+  --set6: #4a4a8a; --set7: #3f6e78; --set8: #4f7fc0; --set9: #5a4636; --set10: #3f7480;
+
+  /* Surfaces and text */
+  --bg: #f6f3ec; --surface: #fdfbf7; --card: #ffffff; --line: #e6e1d6; --line2: #d3cdbf;
+  --ink: #17262a; --ink2: #3b4b4f; --muted: #66767a;
+
+  /* Deep teal primary */
+  --primary: #0f5c61; --primary-d: #0b4448; --primary-l: #d9ecec; --on-primary: #ffffff;
+
+  /* Accents and notes boxes */
+  --coral: #e07a5f; --coral-d: #b4472c; --note-bg: #fff6d6; --note-line: #e07a5f;
+  --review-bg: #fde8d6; --review-ink: #8a4a12; --ok: #2f7d4f;
+
+  /* 8px spacing scale */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s6: 48px; --s8: 64px;
+
+  --r-sm: 8px; --r: 14px; --r-lg: 22px;
+  --shadow-1: 0 1px 2px rgba(23,38,42,.06), 0 4px 14px rgba(23,38,42,.06);
+  --shadow-2: 0 2px 4px rgba(23,38,42,.08), 0 14px 34px rgba(23,38,42,.12);
+
+  --touch: 44px;
+  --top: 64px; --tab: 64px;
+  --font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: JBMono, ui-monospace, monospace;
+}
