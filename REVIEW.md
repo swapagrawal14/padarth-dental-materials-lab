@@ -29,3 +29,22 @@ Every entry carries `source` and `reviewed:false`. Only the trends in docs/sourc
 - Level pass bars: strength at least 85, expansion at most 35, porosity at most 25 (indexes, not units). Stars 60/80/95 follow SPEC 4.2.
 - Level 2: extra water of +0.10 W/P; the prediction question is worth 30 points. Level 3 time windows: set within 8 min (hurry), at least 16 min (slow case). Level 5: wrong W/P is the recommended value plus 0.10 to 0.14, wrong temperature is 100 °C, vibration off; the fix tolerance is ±0.03 W/P.
 - Lab UI (`src/labs/gypsum/levels.js`, `actions.js`): once every target of a level is met, the score is 100 minus the shortfall against the ideal mix for that product (strength below ideal, expansion above ideal, half the extra bubble points), with a floor of 60 so a pass always earns at least 1 star. The measuring cylinder shows W/P as ml of water per 100 g powder (W/P 0.22 = 22 ml), a direct unit conversion. Bubble count on the poured tray and all animation timings are visual only.
+- Type III standard: W/P 0.30 (Type III stone, textbook range 0.28 to 0.30), source: standard textbook figure, not in docs/source-notes.md; marked `reviewed:false` in `src/data/labs/gypsum.js`.
+- Star thresholds: 60, 80 and 95 points for 1, 2 and 3 stars (SPEC 4.2). Stars are saved in localStorage under `padarth.lab.gypsum.stars`.
+- Hinglish tips (levels 1 to 5, Latin script) and the lab name "Mishran" and level titles (Perfect die, Ulta Rule, Speed controls, Contamination, Boss case) are written for the app, not taken from the notes. Confirm tone.
+
+## Traps "why" rewrite
+About 70 explanations that only repeated the answer were rewritten as a short reason (ids, questions, options, answer indexes, order and underReview flags are unchanged). Facts used that are NOT in docs/source-notes.md, all from standard textbooks (confirm against Phillips 13e):
+- Stress-strain slope is the elastic modulus; toughness is the area under the whole curve, resilience the elastic area only.
+- Pseudoplastic materials thin under shear, so they flow under tray pressure and thicken after.
+- Chromium forms a self-repairing oxide film (passivation); nickel keeps FCC austenite stable; palladium masks the yellow of gold and copper reddens it.
+- Alginate: diatomaceous earth adds bulk and strength; imbibition and syneresis make it unstable.
+- Condensation silicone contracts because its alcohol by-product evaporates; addition silicone has no volatile by-product and can release hydrogen, which palladium absorbs; polyether has polar ether groups.
+- Casting defects: reservoir feeds shrinkage and freezes last; surfactant lowers wax surface tension; a 90 degree sprue leaves a hot spot that sucks metal back; overheated metal dissolves gases that are released on freezing. These match the inferred rows already marked under review.
+- Acrylic: hydroquinone scavenges free radicals; heat cure drives conversion further; TEGDMA thins viscous Bis-GMA; homopolymer vs copolymer; monomer-to-polymer shrinkage rises with more liquid; chain steps in order.
+- Colour: metamerism arises from different spectral curves; Bezold-Brücke wording; zirconia grains expand on transformation.
+- Ceramics: Weibull describes flaw-controlled strength; high surface energy means good wetting; B2O3 is a network former and acts as a flux.
+- Gypsum: plaster particles are irregular and porous (more water), die stone particles dense (less water); excess water leaves voids; hemihydrate and dihydrate solubilities converge near 100 °C; K2SO4 speeds and borax slows dihydrate crystallization (mechanism wording is simplified); gypsum investment breaks down above about 700 °C (from the notes) so it suits gold only; silica sol replaces water to raise strength and expansion; hygroscopic expansion arises from outward crystal growth in water.
+- Cements and amalgam: GIC overmixing breaks the matrix and loses gloss as polyacrylic acid is used up; tartaric acid lengthens working time with a sharp set; amalgam phases γ Ag3Sn, γ1 Ag2Hg3, γ2 Sn8Hg; zinc phosphate pH about 2 at mixing rising over a day; resin cement polymerizes into an insoluble network; polycarboxylate fails inside the cement.
+- Soldering and tests: oxide films block solder wetting; fluoride flux dissolves chromium oxide; titanium needs argon for laser welding; the beam melts only a shallow depth; pycnometry is mass over displaced volume; pickling removes oxide and flux residue.
+- Bonding: DBA hydrophilic end wets dentin and hydrophobic end bonds resin; HEMA is small and volatile.
