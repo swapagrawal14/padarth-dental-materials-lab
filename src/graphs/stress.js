@@ -1,7 +1,7 @@
 // Stress-strain explorer: six teaching curves, tap a point to label it, shade resilience and toughness.
 import { h } from '../ui/dom.js';
 import { STRESS, STRESS_POINTS, STRESS_NOTE, STRESS_REMEMBER } from '../data/graphs.js';
-import { setupCanvas, plotBox, axes, sample, C, FONT } from './canvas.js';
+import { setupCanvas, plotBox, axes, sample, C, D, FONT } from './canvas.js';
 import { rememberBox } from './remember.js';
 
 export function stressGraph() {
@@ -36,13 +36,13 @@ export function stressGraph() {
     if (m !== cer) {
       line(cer, '#5b4a8a66', 2, [6, 5]);
       const e = cer.points[cer.marks.pl];
-      ctx.fillStyle = '#5b4a8a'; ctx.font = `600 12px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+      ctx.fillStyle = D('#5b4a8a'); ctx.font = `600 12px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
       ctx.fillText('Ghamandi Kid', tx(b, e[0]) + 6, ty(b, e[1]) - 14);
     }
-    line(m, m.color, 3.5);
+    line(m, D(m.color), 3.5);
     if (m === cer) {
       const e = m.points[m.marks.pl];
-      ctx.fillStyle = m.color; ctx.font = `600 12px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+      ctx.fillStyle = D(m.color); ctx.font = `600 12px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
       ctx.fillText('Steepest: Ghamandi Kid', tx(b, e[0]) + 8, ty(b, e[1] * 0.55));
     }
     // Mark dots, one per distinct point
@@ -51,7 +51,7 @@ export function stressGraph() {
     for (const [i, keys] of seen) {
       const p = m.points[i]; const on = keys.includes(st.point);
       ctx.beginPath(); ctx.arc(tx(b, p[0]), ty(b, p[1]), on ? 8 : 5, 0, 7);
-      ctx.fillStyle = on ? C.coral : '#fff'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = m.color; ctx.stroke();
+      ctx.fillStyle = on ? C.coral : C.surface; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = D(m.color); ctx.stroke();
     }
     if (st.point) {
       const p = m.points[m.marks[st.point]]; const lab = STRESS_POINTS.find((k) => k.key === st.point).label;
@@ -59,7 +59,7 @@ export function stressGraph() {
       let lx = tx(b, p[0]) - tw / 2; lx = Math.max(b.x + 2, Math.min(lx, b.x + b.w - tw - 2));
       let ly = ty(b, p[1]) - 40; if (ly < 2) ly = ty(b, p[1]) + 16;
       ctx.fillStyle = C.ink; ctx.beginPath(); ctx.roundRect(lx, ly, tw, 24, 6); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(lab, lx + 7, ly + 12);
+      ctx.fillStyle = C.surface; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(lab, lx + 7, ly + 12);
     }
   }
   const view = setupCanvas(canvas, draw, (x, y) => {

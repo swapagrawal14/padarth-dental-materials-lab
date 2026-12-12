@@ -3,13 +3,13 @@
 .labs .lead { margin-bottom: var(--s3); max-width: 60ch; }
 .lab-cards { display: grid; gap: var(--s2); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 .lab-card { padding: var(--s3); display: flex; flex-direction: column; gap: var(--s1); border-top: 4px solid var(--c, var(--line2)); }
-.lab-card.soon { opacity: .6; border-top-color: var(--line2); }
+.lab-card.soon { opacity: .9; border-top-color: var(--line2); }
 .lab-card .btn { align-self: flex-start; margin-top: auto; }
 .lab-lvls { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 6px 0; }
 .lab-lvls .lvl { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
-.lab-lvls .n { width: 22px; height: 22px; border-radius: 50%; background: var(--primary-l); color: var(--primary-d); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+.lab-lvls .n { width: 22px; height: 22px; border-radius: 50%; background: var(--primary-l); color: var(--on-tint); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
 .stars { display: inline-flex; gap: 1px; color: var(--line2); font-size: 18px; line-height: 1; }
-.stars .on { color: #e0a526; }
+.stars .on { color: var(--gold); }
 .si { display: inline-flex; }
 
 .lab-head { display: grid; gap: var(--s1); margin-bottom: var(--s2); }
@@ -19,18 +19,18 @@
 .lvl-nav { display: flex; gap: 8px; flex-wrap: wrap; }
 .lvl-nav a { min-width: var(--touch); min-height: var(--touch); padding: 0 12px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--line2); border-radius: var(--r-sm); font-weight: 700; background: var(--card); color: var(--ink2); line-height: 1.1; }
 .lvl-nav a.on { background: var(--c); border-color: var(--c); color: #fff; }
-.lvl-nav .mini { font-size: 9px; color: #e0a526; display: inline-flex; }
+.lvl-nav .mini { font-size: 9px; color: var(--gold); display: inline-flex; }
 .lvl-nav a.on .mini { color: #ffe08a; }
 
 .lab-grid { display: grid; gap: var(--s2); align-items: start; }
-.lab-stage { position: sticky; top: calc(var(--top) + 4px); z-index: 6; height: clamp(230px, 36vh, 330px); box-shadow: var(--shadow-1); border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: radial-gradient(120% 90% at 50% 15%, #fffdf8 0%, #e9efe9 70%, #dbe6e3 100%); touch-action: pan-y; }
+.lab-stage { position: sticky; top: calc(var(--top) + 4px); z-index: 6; height: clamp(230px, 36vh, 330px); box-shadow: var(--shadow-1); border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: var(--stage); touch-action: pan-y; }
 .lab-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
 .hud { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 2px; pointer-events: none; }
-.hud span { align-self: flex-start; background: rgba(253,251,247,.9); border: 1px solid var(--line); border-radius: 99px; padding: 2px 10px; font-size: 13px; font-weight: 600; color: var(--ink2); }
-.hud .hud-a { color: var(--primary-d); }
+.hud span { align-self: flex-start; background: var(--glass-hi); border: 1px solid var(--line); border-radius: 99px; padding: 2px 10px; font-size: 13px; font-weight: 600; color: var(--ink2); }
+.hud .hud-a { color: var(--on-tint); }
 .gl-msg { display: none; position: absolute; left: 12px; right: 12px; bottom: 12px; margin: 0; padding: 10px 12px; background: var(--note-bg); border: 1px solid var(--note-line); border-radius: var(--r-sm); font-size: 14px; }
 .lab-stage.no-gl .gl-msg { display: block; }
-.lab-stage.no-gl::before { content: '\1F9EA'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 72px; opacity: .35; }
+.lab-stage.no-gl::before { content: ''; position: absolute; inset: 0; background: url(media/icons/set7.png) center / 112px no-repeat; opacity: .5; }
 
 .lab-side { display: grid; gap: var(--s2); min-width: 0; }
 .goal { padding: var(--s2); border-left: 4px solid var(--c); }
@@ -45,9 +45,9 @@
 .stepper .dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 2px solid var(--line2); font-weight: 700; font-size: 13px; z-index: 1; transition: background .25s, border-color .25s, transform .25s; }
 .stepper li.done .dot { background: var(--c); border-color: var(--c); color: #fff; }
 .stepper li.done::before, .stepper li.cur::before { background: var(--c); }
-.stepper li.cur .dot { border-color: var(--c); color: var(--c); transform: scale(1.15); }
+.stepper li.cur .dot { border-color: var(--c); color: color-mix(in srgb, var(--c) var(--cmix), #fff); transform: scale(1.15); }
 .stepper li.cur { color: var(--ink); font-weight: 650; }
-.actionbar { position: sticky; bottom: calc(var(--tab) + env(safe-area-inset-bottom) + 6px); z-index: 5; background: rgba(253,251,247,.97); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s1) var(--s2) var(--s2); box-shadow: var(--shadow-2); display: grid; gap: 6px; }
+.actionbar { position: sticky; bottom: calc(var(--tab) + env(safe-area-inset-bottom) + 6px); z-index: 5; background: var(--glass-hi); border: 1px solid var(--line); border-radius: var(--r); padding: var(--s1) var(--s2) var(--s2); box-shadow: var(--shadow-2); display: grid; gap: 6px; }
 .step-hint { font-size: 14px; color: var(--ink2); }
 .act-row { display: flex; gap: var(--s1); }
 .act-row .go { flex: 1; min-height: 48px; font-size: 17px; background: var(--c); }
@@ -107,7 +107,7 @@
 .track .limit { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); opacity: .55; }
 .surface { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .pill { padding: 3px 12px; border-radius: 99px; font-weight: 650; font-size: 13.5px; }
-.pill.good { background: #dcefe3; color: #1f5a37; }
+.pill.good { background: var(--ok-bg); color: var(--ok-ink); }
 .pill.bad { background: var(--review-bg); color: var(--review-ink); }
 .notes, .mistakes { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14.5px; }
 .mistakes { list-style: none; padding: 0; font-weight: 650; }

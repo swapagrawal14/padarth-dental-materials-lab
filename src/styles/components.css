@@ -1,10 +1,11 @@
 .card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-1); color: var(--ink); }
-a.card { transition: transform .18s, box-shadow .18s; min-height: var(--touch); }
-a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
-.badge { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 99px; font-size: 12px; font-weight: 650; background: var(--primary-l); color: var(--primary-d); }
+a.card, .card.mode, .set-btn { transition: transform .18s, box-shadow .18s; min-height: var(--touch); }
+a.card:hover, .card.mode:hover:not(:disabled), .set-btn:hover { transform: translateY(-3px); box-shadow: var(--lift); }
+a.card:active, .card.mode:active:not(:disabled), .set-btn:active { transform: translateY(-1px) scale(.985); box-shadow: var(--shadow-1); }
+.badge { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 99px; font-size: 12px; font-weight: 650; background: var(--primary-l); color: var(--on-tint); }
 .badge.review { background: var(--review-bg); color: var(--review-ink); }
 .coming { text-align: center; padding: var(--s8) var(--s2); max-width: 520px; margin: var(--s4) auto; }
 .coming .icon { font-size: 44px; line-height: 1; margin-bottom: var(--s2); }
 .coming h1 { font-size: 32px; margin-bottom: var(--s1); }
 .coming p { color: var(--muted); margin-bottom: var(--s3); }
-.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary-ink); }

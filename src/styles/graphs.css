@@ -8,7 +8,7 @@
 .graph .chip { min-height: var(--touch); padding: 0 14px; }
 .graph .chip[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
 .readout { min-height: 3em; }
-.caption.strong { font-weight: 600; color: var(--primary-d); }
+.caption.strong { font-weight: 600; color: var(--on-tint); }
 .readouts { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .readout-item { display: grid; padding: 8px 14px; border-left: 4px solid var(--c, var(--primary)); background: var(--surface); border-radius: var(--r-sm); min-width: 96px; }
 .readout-item strong { font-size: 1.25rem; }

@@ -7,7 +7,7 @@ const common = { bundle: true, minify: true, target: 'es2020', legalComments: 'n
 // ES modules with code splitting: the home and atlas routes never fetch the lab chunks.
 // Fonts stay as url(fonts/...) so they are served from the self-hosted fonts/ folder.
 const js = { ...common, entryPoints: { app: 'src/main.js' }, format: 'esm', splitting: true, outdir: '.', chunkNames: 'chunks/[name]-[hash]' };
-const css = { ...common, entryPoints: ['src/styles/main.css'], outfile: 'app.css', external: ['*.woff2'] };
+const css = { ...common, entryPoints: ['src/styles/main.css'], outfile: 'app.css', external: ['*.woff2', 'media/*'] };
 rmSync('chunks', { recursive: true, force: true });
 await esbuild.build(js);
 await esbuild.build(css);

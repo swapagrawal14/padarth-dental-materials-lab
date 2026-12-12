@@ -1,7 +1,7 @@
 // Gypsum Ulta Rule: W/P slider with live strength and setting expansion readouts.
 import { h } from '../ui/dom.js';
 import { GYPSUM as G } from '../data/graphs.js';
-import { setupCanvas, plotBox, axes, sample, lerpAt, C, FONT } from './canvas.js';
+import { setupCanvas, plotBox, axes, sample, lerpAt, C, D, FONT } from './canvas.js';
 import { rememberBox } from './remember.js';
 
 export function gypsumGraph() {
@@ -16,7 +16,7 @@ export function gypsumGraph() {
     const X = (x) => b.x + ((x - G.min) / (G.max - G.min)) * b.w; const Y = (v) => b.y + b.h - (v / 100) * b.h;
     ctx.font = `12px ${FONT}`; ctx.fillStyle = C.muted; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     for (const t of [0.2, 0.3, 0.4, 0.5]) ctx.fillText(t.toFixed(2), X(t), b.y + b.h + 2);
-    for (const [vals, color] of [[G.strength, '#c0504d'], [G.expansion, '#3b5ba5']]) {
+    for (const [vals, color] of [[G.strength, D('#c0504d')], [G.expansion, D('#3b5ba5')]]) {
       ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = 3;
       sample(G.wp.map((x, i) => [x, vals[i]])).forEach((p, i) => (i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))));
       ctx.stroke();
@@ -28,11 +28,11 @@ export function gypsumGraph() {
       ctx.fillText(`${m.label} ${m.wp.toFixed(2)}`, X(m.wp) + (i ? -4 : 4), b.y + 14 + i * 16);
     });
     ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(wp), b.y); ctx.lineTo(X(wp), b.y + b.h); ctx.stroke();
-    for (const [v, color] of [[S(wp), '#c0504d'], [E(wp), '#3b5ba5']]) {
-      ctx.beginPath(); ctx.arc(X(wp), Y(v), 7, 0, 7); ctx.fillStyle = color; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke();
+    for (const [v, color] of [[S(wp), D('#c0504d')], [E(wp), D('#3b5ba5')]]) {
+      ctx.beginPath(); ctx.arc(X(wp), Y(v), 7, 0, 7); ctx.fillStyle = color; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.surface; ctx.stroke();
     }
-    ctx.textAlign = 'left'; ctx.fillStyle = '#c0504d'; ctx.fillText('Strength', b.x + 6, b.y + b.h - 4);
-    ctx.fillStyle = '#3b5ba5'; ctx.fillText('Setting expansion', b.x + 80, b.y + b.h - 4);
+    ctx.textAlign = 'left'; ctx.fillStyle = D('#c0504d'); ctx.fillText('Strength', b.x + 6, b.y + b.h - 4);
+    ctx.fillStyle = D('#3b5ba5'); ctx.fillText('Setting expansion', b.x + 80, b.y + b.h - 4);
   }
   const view = setupCanvas(canvas, draw);
   const slider = h('input', { type: 'range', min: G.min, max: G.max, step: G.step, value: G.start, class: 'slider', 'aria-label': 'Water to powder ratio',
