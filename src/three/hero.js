@@ -95,12 +95,14 @@ export function mountHero(stage) {
   model.add(bowl, fill, spatula);
   scene.add(ground, model);
 
+  const draw = () => renderer.render(scene, camera);
   const resize = () => {
     const w = stage.clientWidth || 400, hgt = stage.clientHeight || 300;
     renderer.setSize(w, hgt, false);
     camera.aspect = w / hgt;
     camera.position.z = camera.aspect < 1 ? 8 : 6.2;
     camera.updateProjectionMatrix();
+    draw(); // setSize clears the buffer; redraw so reduced-motion or paused heroes stay visible
   };
   resize();
   const ro = new ResizeObserver(resize);
@@ -109,7 +111,6 @@ export function mountHero(stage) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let visible = true, raf = 0, last = performance.now(), t = 0, dead = false;
 
-  const draw = () => renderer.render(scene, camera);
   const frame = (now) => {
     raf = 0;
     if (dead || !visible || document.hidden) return;

@@ -14,7 +14,7 @@ export default [
     tip: { en: 'Rockstar: Rock-well hardness, and a chromium oxide shield makes it passive.', hi: 'Rockstar = Rockwell hardness test. Chromium oxide ki parat se passivity.' },
     keyFacts: [fact('Hardness test', 'Rockwell'), fact('Passivity from', 'Chromium oxide layer')],
     traps: [trap('Overheated Co-Cr: elongation increases but yield strength decreases (as written in the notes).',
-      'Many textbooks say overheating or excess carbon makes it brittle, so elongation decreases. Awaiting review.', true)],
+      'This wording comes straight from the notes and needs checking against a textbook. See REVIEW.md.', true)],
     relatedLab: 'casting',
   },
   {
