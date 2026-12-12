@@ -89,8 +89,9 @@ function award(amount, ctx, mutate) {
 }
 
 // Called once per answered Trap. q only supplies the Set number and the bouncer flag.
-export function recordAnswer(q, correct) {
-  return award(correct ? (q.bouncer ? XP.bouncer : XP.correct) : 0, { correct }, (d) => {
+// Retry-mode answers (practice: true) keep the streak and achievements but pay no XP, so replays cannot farm levels.
+export function recordAnswer(q, correct, { practice = false } = {}) {
+  return award(correct && !practice ? (q.bouncer ? XP.bouncer : XP.correct) : 0, { correct }, (d) => {
     if (q.bouncer) d.run = correct ? d.run + 1 : 0;
     if (correct && !d.sets.includes(q.set)) d.sets.push(q.set);
   });

@@ -53,6 +53,7 @@ export function renderTraps(el, { query = {} } = {}) {
     window.scrollTo(0, 0);
     stop = runQuiz(el, {
       questions,
+      practice: mode === 'retry',
       onExit: menu,
       onDone: (results) => {
         end();

@@ -21,7 +21,7 @@ export function createRenderer(host, { effects = true, exposure = 1.05, alpha = 
   if (!webglAvailable()) return null;
   let renderer;
   try {
-    renderer = new WebGLRenderer({ antialias: true, alpha, powerPreference: 'high-performance' });
+    renderer = new WebGLRenderer({ antialias: true, alpha, powerPreference: 'low-power' });
   } catch { return null; }
   if (!renderer.getContext()) return null;
 
@@ -95,8 +95,10 @@ export function createRenderer(host, { effects = true, exposure = 1.05, alpha = 
     ema += (1 / Math.max(dt, 0.001) - ema) * 0.1;
     slowMs = ema < 40 ? slowMs + dt * 1000 : 0;
     if (slowMs > 2000) { slowMs = 0; ema = 60; degrade(); }
-    if (update) update(dt, now / 1000);
-    if (composer && tier > 1) composer.render(dt);
+    // update() may return false to skip drawing this frame (idle scenes).
+    const draw = update ? update(dt, now / 1000) !== false : true;
+    if (!draw) { /* nothing changed */ }
+    else if (composer && tier > 1) composer.render(dt);
     else if (scene && camera) renderer.render(scene, camera);
     raf = requestAnimationFrame(frame);
   }
@@ -121,6 +123,7 @@ export function createRenderer(host, { effects = true, exposure = 1.05, alpha = 
     renderOnce() { if (scene && camera) renderer.render(scene, camera); },
     resize: applySize,
     dispose() {
+      if (disposed) return;
       disposed = true; running = false;
       if (raf) cancelAnimationFrame(raf);
       io.disconnect(); ro.disconnect();

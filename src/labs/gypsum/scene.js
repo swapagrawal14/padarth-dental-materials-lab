@@ -9,6 +9,7 @@ import { createRig } from './camera.js';
 import { createRenderer } from '../../three/render.js';
 import { loadEnv, loadTexture, loadAll } from '../../three/loader.js';
 import { showLoading } from '../../ui/loading.js';
+import { stopAllLoops } from '../../ui/sound.js';
 
 const ENV_URL = 'media/env/studio_512.hdr';
 const WATER = new Color(0x8fbcc2), CREAM = new Color(0xdcd2b0), CHALK = new Color(0xf2eee2), WARM = new Color(0xf0cfa6), SALIVA = new Color(0xe3c98a);
@@ -31,8 +32,18 @@ export function createScene(stage) {
   // The shared renderer redraws every frame while the stage is on screen, so draw() is only a hook for the animations.
   const draw = () => {};
   const tweens = createTweens(draw);
+  const reduceMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Idle throttle: after 3 s without a tween or pointer input the scene redraws at ~20 fps (5 fps with reduced motion).
+  let lastActive = performance.now(), idleAcc = 0;
+  const wake = () => { lastActive = performance.now(); };
+  const run = (...a) => { wake(); return tweens.run(...a); };
 
   const animate = (dt, t) => {
+    if (performance.now() - lastActive > 3000) {
+      idleAcc += dt;
+      if (idleAcc < (reduceMotion ? 0.2 : 0.05)) return false;
+      dt = Math.min(0.1, idleAcc); idleAcc = 0;
+    }
     paste.update(dt, t);
     p.pops.update(dt);
     for (const f of frame) f(dt, t);
@@ -105,6 +116,8 @@ export function createScene(stage) {
     themeLook();
     document.addEventListener('padarth-theme', themeLook);
     r.start((dt, t) => animate(dt, t));
+    for (const ev of ['pointerdown', 'pointermove', 'wheel', 'keydown']) stage.addEventListener(ev, wake, { passive: true });
+    controls.addEventListener('change', wake);
     ro = new ResizeObserver(fit);
     ro.observe(stage);
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); dead = true; stage.classList.add('no-gl'); });
@@ -151,6 +164,8 @@ export function createScene(stage) {
   const dispose = () => {
     dead = true;
     tweens.dispose();
+    stopAllLoops();
+    for (const ev of ['pointerdown', 'pointermove', 'wheel', 'keydown']) stage.removeEventListener(ev, wake);
     p.pops.dispose(); p.flow.dispose();
     ro && ro.disconnect();
     themeLook && document.removeEventListener('padarth-theme', themeLook);
@@ -178,5 +193,5 @@ export function createScene(stage) {
     const x = (v.x + 1) / 2 * sw, y = (1 - v.y) / 2 * sh;
     return { x, y, r: Math.abs((v2.x - v.x) / 2 * sw) };
   };
-  return { ok, p, paste, pose, screenRect, onFrame: (f) => frame.push(f), paint, draw, dispose, focus, home, tween: tweens.run, flush: tweens.flush };
+  return { ok, p, paste, pose, screenRect, onFrame: (f) => frame.push(f), paint, draw, dispose, focus, home, tween: run, alive: () => !dead, flush: tweens.flush };
 }
