@@ -43,7 +43,7 @@ export function renderHome(el) {
     h('section', { class: 'big3' },
       big('#/labs', 'labs', 'Labs', 'Mix, cast and cure with the variables in your hands.', true),
       big('#/atlas', 'atlas', 'Atlas', 'Ten Sets of facts, mnemonics and traps from the cheat codes.'),
-      big('#/traps', 'traps', 'Traps', 'MDS-style bouncers with instant explanations.', true)),
+      big('#/traps', 'traps', 'Traps', 'MDS-style bouncers with instant explanations.')),
     h('section', null,
       h('div', { class: 'sec-head' }, h('h2', null, 'The 10 Sets'), h('span', { class: 'muted small' }, 'Tap a Set to open its Atlas section')),
       h('div', { class: 'sets' }, SETS.map((s) =>
