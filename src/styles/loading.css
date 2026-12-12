@@ -1,0 +1,5 @@
+.loading { display: grid; justify-items: center; gap: .75rem; padding: 4rem 1rem; }
+.ld-text { margin: 0; color: var(--muted, #5b6b6d); font-weight: 600; }
+.ld-track { width: min(320px, 70vw); height: 8px; border-radius: 99px; background: rgba(15, 92, 97, .15); overflow: hidden; }
+.ld-fill { display: block; height: 100%; border-radius: inherit; background: #0f5c61; transform: scaleX(0); transform-origin: left; transition: transform .18s ease-out; }
+@media (prefers-reduced-motion: reduce) { .ld-fill { transition: none; } }

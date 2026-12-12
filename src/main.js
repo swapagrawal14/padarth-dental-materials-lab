@@ -3,8 +3,7 @@ import { renderHome, renderNotFound } from './ui/pages.js';
 import { renderAtlas } from './atlas/index.js';
 import { renderTraps } from './traps/index.js';
 import { renderGraphs } from './graphs/index.js';
-import { renderLabs } from './labs/index.js';
-import { renderLab } from './labs/gypsum/index.js';
+import { lazyRoute } from './ui/lazy.js';
 
 const main = document.getElementById('main');
 let cleanup = null;
@@ -30,8 +29,8 @@ function route() {
   else if (section === 'atlas' && parts.length <= 2) cleanup = renderAtlas(main, { id, query });
   else if (section === 'traps' && parts.length === 1) cleanup = renderTraps(main, { query });
   else if (section === 'graphs' && parts.length === 1) cleanup = renderGraphs(main);
-  else if (section === 'labs' && parts.length === 1) cleanup = renderLabs(main);
-  else if (section === 'lab' && id === 'gypsum' && parts.length <= 3) cleanup = renderLab(main, { level: parts[2], query });
+  else if (section === 'labs' && parts.length === 1) cleanup = lazyRoute(main, () => import('./labs/index.js').then((m) => m.renderLabs(main)));
+  else if (section === 'lab' && id === 'gypsum' && parts.length <= 3) cleanup = lazyRoute(main, () => import('./labs/gypsum/index.js').then((m) => m.renderLab(main, { level: parts[2], query })), { loading: true });
   else renderNotFound(main);
 }
 

@@ -62,7 +62,7 @@ Full plan in [SPEC.md](SPEC.md). Facts still waiting for a clinical check are li
 
 ```bash
 npm install
-npm run build   # bundles app.js + app.css and copies the site into public/
+npm run build   # bundles app.js + chunks/ (lazy Three.js and lab code) + app.css, copies the site into public/
 npm test        # node tests for the gypsum lab model and levels
 npm run dev     # local server
 ```
