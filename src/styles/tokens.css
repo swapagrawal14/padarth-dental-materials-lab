@@ -18,11 +18,35 @@
   --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s6: 48px; --s8: 64px;
 
   --r-sm: 8px; --r: 14px; --r-lg: 22px;
-  --shadow-1: 0 1px 2px rgba(23,38,42,.06), 0 4px 14px rgba(23,38,42,.06);
-  --shadow-2: 0 2px 4px rgba(23,38,42,.08), 0 14px 34px rgba(23,38,42,.12);
+  --shadow-1: 0 1px 2px rgba(var(--shadow-c),.06), 0 4px 14px rgba(var(--shadow-c),.06);
+  --shadow-2: 0 2px 4px rgba(var(--shadow-c),.08), 0 14px 34px rgba(var(--shadow-c),.12);
+
+  /* Theme-aware extras: text-safe primary, glass, status colours, page gradient */
+  --primary-ink: #0f5c61; --on-tint: #0b4448; --cmix: 100%; --shadow-c: 23,38,42;
+  --glass: rgba(253,251,247,.72); --glass-hi: rgba(253,251,247,.97);
+  --ok-bg: #e3f3e9; --ok-ink: #1f5a37; --bad: #b3372f; --bad-bg: #fbe4e1; --gold: #e0a526;
+  --page: radial-gradient(900px 520px at 8% -8%, rgba(15,92,97,.13), transparent 70%), radial-gradient(760px 480px at 100% 0%, rgba(224,122,95,.12), transparent 70%), linear-gradient(180deg, #f6f3ec, #eef2ee 60%);
+  --stage: radial-gradient(120% 90% at 50% 20%, #fdfbf7, #e3ece9 70%);
+  --lift: 0 2px 4px rgba(var(--shadow-c),.08), 0 18px 38px rgba(var(--shadow-c),.16);
+  color-scheme: light;
 
   --touch: 44px;
   --top: 64px; --tab: 64px;
   --font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: JBMono, ui-monospace, monospace;
+}
+
+/* Dark: deep teal-slate surfaces, lifted accents, soft shadows. Not an inversion: the cream and coral identity stays. */
+:root[data-theme='dark'] {
+  --bg: #0b1417; --surface: #111d20; --card: #15242a; --line: #243539; --line2: #365055;
+  --ink: #e9f0ef; --ink2: #c3d1d1; --muted: #9bb0b2;
+  --primary: #1f8187; --primary-d: #25949b; --primary-l: #17353a; --primary-ink: #74cfd4; --on-primary: #ffffff;
+  --coral: #ee9279; --coral-d: #f4a68f; --note-bg: #2a2a1c; --note-line: #d9895f;
+  --review-bg: #3a2a1d; --review-ink: #f0b886; --ok: #5cc287;
+  --ok-bg: #173325; --ok-ink: #8fdcaa; --bad: #ff8f84; --bad-bg: #3b1d1d; --gold: #f0bd48;
+  --cmix: 42%; --on-tint: #9fe0e4; --shadow-c: 0,0,0;
+  --glass: rgba(14,26,29,.68); --glass-hi: rgba(14,26,29,.95);
+  --page: radial-gradient(900px 520px at 8% -8%, rgba(31,129,135,.25), transparent 70%), radial-gradient(760px 480px at 100% 0%, rgba(124,74,160,.17), transparent 70%), linear-gradient(180deg, #0b1417, #0d181b 60%);
+  --stage: radial-gradient(120% 90% at 50% 20%, #1d3a40, #0e1c20 75%);
+  color-scheme: dark;
 }

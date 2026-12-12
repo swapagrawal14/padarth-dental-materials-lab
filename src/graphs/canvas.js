@@ -1,5 +1,17 @@
 // Canvas helper: backing store = CSS size x devicePixelRatio, redraws on resize.
-export const C = { ink: '#17262a', ink2: '#3b4b4f', muted: '#66767a', line: '#e6e1d6', line2: '#d3cdbf', primary: '#0f5c61', coral: '#e07a5f', surface: '#fdfbf7' };
+// Colours follow the active theme (CSS tokens), read at draw time.
+const tok = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+export const C = {
+  get ink() { return tok('--ink'); }, get ink2() { return tok('--ink2'); }, get muted() { return tok('--muted'); },
+  get line() { return tok('--line'); }, get line2() { return tok('--line2'); }, get primary() { return tok('--primary-ink'); },
+  get coral() { return tok('--coral'); }, get surface() { return tok('--surface'); },
+};
+// Data colours (curves, dots): lifted towards white in dark mode so they stay readable on the dark plot.
+export const D = (hex) => {
+  if (document.documentElement.dataset.theme !== 'dark' || !/^#[0-9a-f]{6}$/i.test(hex)) return hex;
+  const m = (i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.45 + 255 * 0.55).toString(16).padStart(2, '0');
+  return `#${m(1)}${m(3)}${m(5)}`;
+};
 export const FONT = 'Inter, system-ui, sans-serif';
 
 // draw(ctx, w, h) gets CSS pixels. onPoint(x, y) gets CSS pixel coords of a tap.
@@ -19,6 +31,7 @@ export function setupCanvas(canvas, draw, onPoint) {
   }
   const ro = new ResizeObserver(redraw);
   ro.observe(canvas);
+  document.addEventListener('padarth-theme', redraw);
   const down = (e) => {
     if (!onPoint) return;
     const r = canvas.getBoundingClientRect();
@@ -26,7 +39,7 @@ export function setupCanvas(canvas, draw, onPoint) {
   };
   canvas.addEventListener('pointerdown', down);
   redraw();
-  return { redraw, destroy() { ro.disconnect(); canvas.removeEventListener('pointerdown', down); } };
+  return { redraw, destroy() { ro.disconnect(); document.removeEventListener('padarth-theme', redraw); canvas.removeEventListener('pointerdown', down); } };
 }
 
 // Plot box inside the canvas leaving room for axis labels.
