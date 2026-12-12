@@ -17,7 +17,7 @@ export default [
     traps: [], relatedLab: 'gypsum',
   },
   {
-    id: 'investments', set: 7, title: 'Investment materials', nickname: 'Mota Aadmi',
+    id: 'investments', set: 7, title: 'Investment materials', nickname: 'The Golden Rule',
     summary: 'Gypsum-bonded investment is for gold alloys. Phosphate-bonded is for Co-Cr and PFM alloys. Casting shrinkage is cancelled by setting, hygroscopic and thermal expansion.',
     tip: { en: 'Gold goes with gypsum. Co-Cr and PFM go with phosphate. Three expansions cancel the casting shrinkage.', hi: 'Gold = gypsum bonded. Co-Cr/PFM = phosphate bonded. Setting + hygroscopic + thermal expansion milke shrinkage cancel karte hain.' },
     keyFacts: [
