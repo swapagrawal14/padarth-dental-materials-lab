@@ -5,4 +5,5 @@ export const NOTES = "Dr. Swapnil's Master Cheat Codes";
 export const fact = (label, value, unit = '', source = NOTES, underReview = false) =>
   ({ label, value, unit, source, reviewed: false, ...(underReview ? { underReview: true } : {}) });
 
-export const trap = (text, why, underReview = false) => ({ text, why, ...(underReview ? { underReview: true } : {}) });
+export const trap = (text, why, underReview = false, source = NOTES) =>
+  ({ text, why, source, reviewed: false, ...(underReview ? { underReview: true } : {}) });

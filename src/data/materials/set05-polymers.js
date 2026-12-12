@@ -28,8 +28,8 @@ export default [
     keyFacts: [fact('Monomer boiling point', '100.8', '°C', undefined, true)],
     causeFix: [
       { defect: 'Gaseous porosity (thick areas)', cause: 'Monomer boils (100.8 °C) with rapid heating', fix: 'Heat slowly so the thick area never passes the boiling point', source: INF, reviewed: false, underReview: true },
-      { defect: 'Shrinkage / contraction porosity (thin areas, surface)', cause: 'Lack of pressure, or too much monomer', fix: 'Apply adequate pressure and use the correct P:L ratio', source: INF, reviewed: false },
-      { defect: 'Granular porosity (chalky, frosty)', cause: 'Monomer evaporation; flask opened in the dough stage', fix: 'Keep the mix covered and do not leave the flask open in the dough stage', source: INF, reviewed: false },
+      { defect: 'Shrinkage / contraction porosity (thin areas, surface)', cause: 'Lack of pressure, or too much monomer', fix: 'Apply adequate pressure and use the correct P:L ratio', source: INF, reviewed: false, underReview: true },
+      { defect: 'Granular porosity (chalky, frosty)', cause: 'Monomer evaporation; flask opened in the dough stage', fix: 'Keep the mix covered and do not leave the flask open in the dough stage', source: INF, reviewed: false, underReview: true },
     ],
     traps: [], relatedLab: null,
   },

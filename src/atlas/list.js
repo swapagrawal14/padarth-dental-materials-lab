@@ -11,6 +11,7 @@ export function renderAtlasIndex(el, query) {
   let text = '';
 
   const grid = h('div', { class: 'atlas-grid', 'aria-live': 'polite' });
+  const chipEls = new Map(); // built once so keyboard focus survives a filter click
   const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Filter by Set' });
   const empty = h('p', { class: 'muted atlas-empty' }, 'No topics match. Try another word or clear the filter.');
 
@@ -22,11 +23,13 @@ export function renderAtlasIndex(el, query) {
     const list = TOPICS.filter((t) => (!active || t.set === active) && (!q || haystack(t).includes(q)));
     grid.replaceChildren(...list.map(card));
     empty.hidden = list.length > 0;
-    chips.replaceChildren(chip(0, 'All'), ...SETS.map((s) => chip(s.n, `Set ${s.n}`, s.color)));
+    chipEls.forEach((b, n) => { b.classList.toggle('on', n === active); b.setAttribute('aria-pressed', String(n === active)); });
   }
   function chip(n, label, color) {
-    return h('button', { class: 'chip' + (n === active ? ' on' : ''), type: 'button', 'aria-pressed': String(n === active),
+    const b = h('button', { class: 'chip' + (n === active ? ' on' : ''), type: 'button', 'aria-pressed': String(n === active),
       style: color ? `--c:${color}` : null, title: n ? setOf(n).name : 'All Sets', onclick: () => { active = n; draw(); } }, label);
+    chipEls.set(n, b);
+    return b;
   }
   function card(t) {
     const s = setOf(t.set);
@@ -44,5 +47,6 @@ export function renderAtlasIndex(el, query) {
   el.replaceChildren(h('section', { class: 'atlas' },
     h('div', { class: 'sec-head' }, h('h1', null, 'Atlas'), h('span', { class: 'muted small' }, `${TOPICS.length} topics across 10 Sets`)),
     search, chips, grid, empty));
+  chips.append(chip(0, 'All'), ...SETS.map((s) => chip(s.n, `Set ${s.n}`, s.color)));
   draw();
 }
