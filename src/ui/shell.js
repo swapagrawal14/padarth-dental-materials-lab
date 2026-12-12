@@ -1,5 +1,6 @@
 import { hinglish, setHinglish } from './state.js';
 import { soundOn, setSound } from './sound.js';
+import { initTopbar } from './topbar.js';
 
 // Wires the static top bar / tab bar from index.html.
 export function initShell() {
@@ -25,6 +26,7 @@ export function initShell() {
   document.addEventListener('padarth-sound', draw);
   draw();
   toggle.closest('.switch').after(btn);
+  initTopbar(toggle.closest('.switch'), btn);
 }
 
 export function setActiveNav(section) {

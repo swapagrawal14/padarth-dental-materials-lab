@@ -2,6 +2,7 @@ import { h } from '../ui/dom.js';
 import { SETS } from '../data/sets.js';
 import { hinglish } from '../ui/state.js';
 import { reviewBadge } from '../atlas/parts.js';
+import { recordAnswer } from '../ui/gamify.js';
 
 // One question at a time. State lives here so a Hinglish toggle re-renders without losing the answer.
 export function runQuiz(el, { questions, onDone, onExit }) {
@@ -17,7 +18,8 @@ export function runQuiz(el, { questions, onDone, onExit }) {
   const answer = (k) => {
     if (chosen !== null) return;
     chosen = k;
-    results.push({ q: questions[i], correct: k === questions[i].answer });
+    const correct = k === questions[i].answer;
+    results.push({ q: questions[i], correct, xp: recordAnswer(questions[i], correct).gained });
     draw(false);
   };
 
@@ -47,7 +49,7 @@ export function runQuiz(el, { questions, onDone, onExit }) {
       h('div', { class: 'opts', role: 'group', 'aria-label': 'Answer options' }, opts),
       h('div', { class: 'feedback', 'aria-live': 'polite' },
         done ? [
-          h('p', { class: `verdict ${ok ? 'ok' : 'bad'}` }, ok ? 'Correct' : `Wrong. Correct answer: ${q.options[q.answer]}`),
+          h('p', { class: `verdict ${ok ? 'ok' : 'bad'}` }, ok ? 'Correct' : `Wrong. Correct answer: ${q.options[q.answer]}`, ok && results[i].xp ? h('span', { class: 'xp-pop' }, `+${results[i].xp} XP`) : null),
           h('p', { class: 'why' }, q.why),
           h('div', { class: 'mnemonic' },
             h('strong', { class: 'tag' }, hi ? 'Mnemonic · Hinglish' : 'Mnemonic'),

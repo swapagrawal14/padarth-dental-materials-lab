@@ -6,6 +6,10 @@ import { load, record } from './store.js';
 import { pick, prepareOne } from './pick.js';
 import { runQuiz } from './quiz.js';
 import { renderEnd } from './end.js';
+import { illus } from '../ui/illus.js';
+import { hinglish } from '../ui/state.js';
+import { TEASERS } from '../data/gamification.js';
+import { recordRound } from '../ui/gamify.js';
 
 const LABELS = { quick: 'Quick 10', set: 'Set-wise', wrong: 'Wrong-only retry', bouncer: 'Bouncers only', retry: 'Retry' };
 
@@ -18,9 +22,10 @@ export function renderTraps(el, { query = {} } = {}) {
     window.scrollTo(0, 0);
     const d = load();
     const wrongCount = d.wrong.length;
+    const teaser = TEASERS.noWrong[hinglish() ? 'hi' : 'en'];
     const best = (m) => (d.best[m] ? `Best ${d.best[m].score}/${d.best[m].total}` : 'No score yet');
     const card = (m, title, text, extra, disabled) => h('button', { type: 'button', class: 'card mode', disabled, onclick: () => start(m, extra) },
-      h('h3', null, title), h('p', null, text), h('span', { class: 'best small muted' }, disabled ? 'Answer a question wrong first' : best(m)));
+      disabled ? illus('tray', 'mini') : null, h('h3', null, title), disabled ? h('p', null, h('strong', null, `${teaser[0]}. `), teaser[1]) : h('p', null, text), disabled ? null : h('span', { class: 'best small muted' }, best(m)));
     el.replaceChildren(h('section', { class: 'trap-menu' },
       h('p', { class: 'eyebrow' }, 'PYQ-style practice'),
       h('h1', null, 'Traps'),
@@ -32,7 +37,7 @@ export function renderTraps(el, { query = {} } = {}) {
       h('h2', null, 'Set-wise'),
       h('p', { class: 'muted small' }, 'Each Set keeps its own best score.'),
       h('div', { class: 'setpick' }, SETS.map((s) => h('button', { type: 'button', class: 'set-btn', style: `--c:${s.color}`, onclick: () => start('set', { set: s.n }) },
-        h('span', { class: 'num' }, `SET ${s.n}`), h('span', null, s.name), h('span', { class: 'small muted' }, `${TRAPS.filter((q) => q.set === s.n).length} questions`),
+        h('img', { class: 'card-ico', src: `media/icons/set${s.n}.png`, alt: '', width: 40, height: 40, loading: 'lazy', decoding: 'async' }), h('span', { class: 'num' }, `SET ${s.n}`), h('span', null, s.name), h('span', { class: 'small muted' }, `${TRAPS.filter((q) => q.set === s.n).length} questions`),
         h('span', { class: 'small muted best' }, d.best.set[s.n] ? `Best ${d.best.set[s.n].score}/${d.best.set[s.n].total}` : 'No score yet'))))));
   }
 
@@ -53,8 +58,9 @@ export function renderTraps(el, { query = {} } = {}) {
         end();
         window.scrollTo(0, 0);
         record(mode, results, opts.set);
+        const bonus = recordRound(mode, results.filter((r) => r.correct).length, results.length).gained;
         renderEnd(el, {
-          results, label: LABELS[mode],
+          results, bonus, label: LABELS[mode],
           onRetryOne: (q) => play('retry', [prepareOne(q)], opts),
           onRetryAll: (qs) => play('retry', qs.map(prepareOne), opts),
           onMenu: menu,
