@@ -10,7 +10,7 @@ export function initShell() {
 export function setActiveNav(section) {
   document.body.dataset.route = section || 'home';
   document.querySelectorAll('.nav a').forEach((a) => {
-    const on = a.dataset.nav === section;
+    const on = a.dataset.nav === (section === 'lab' ? 'labs' : section);
     a.classList.toggle('on', on);
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
