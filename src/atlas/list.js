@@ -1,6 +1,7 @@
 import { h } from '../ui/dom.js';
 import { SETS } from '../data/sets.js';
 import { TOPICS, isUnderReview } from '../data/materials/index.js';
+import { illus } from '../ui/illus.js';
 import { reviewBadge } from './parts.js';
 
 const setOf = (n) => SETS.find((s) => s.n === n);
@@ -13,7 +14,7 @@ export function renderAtlasIndex(el, query) {
   const grid = h('div', { class: 'atlas-grid', 'aria-live': 'polite' });
   const chipEls = new Map(); // built once so keyboard focus survives a filter click
   const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Filter by Set' });
-  const empty = h('p', { class: 'muted atlas-empty' }, 'No topics match. Try another word or clear the filter.');
+  const empty = h('div', { class: 'atlas-empty' }, illus('search'), h('p', { class: 'muted' }, 'No topics match. Try another word or clear the filter.'));
 
   const haystack = (t) => [t.title, t.nickname, t.summary, t.tip.en, t.tip.hi,
     ...t.keyFacts.flatMap((f) => [f.label, f.value]), ...(t.causeFix || []).flatMap((r) => [r.defect, r.cause, r.fix])].join(' ').toLowerCase();
@@ -34,6 +35,7 @@ export function renderAtlasIndex(el, query) {
   function card(t) {
     const s = setOf(t.set);
     return h('a', { class: 'card atlas-card', href: `#/atlas/${t.id}`, style: `--c:${s.color}` },
+      h('img', { class: 'card-ico', src: `media/icons/set${s.n}.png`, alt: '', width: 40, height: 40, loading: 'lazy', decoding: 'async' }),
       h('span', { class: 'num' }, `SET ${s.n} · ${s.name}`),
       h('h3', null, t.title),
       h('p', { class: 'nick' }, t.nickname),
