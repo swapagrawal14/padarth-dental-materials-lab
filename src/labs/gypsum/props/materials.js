@@ -25,7 +25,7 @@ export function makeMaterials(T) {
     glass: P({ color: 0xf2fafa, roughness: 0.02, metalness: 0, transmission: 1, thickness: 0.05, ior: 1.5, attenuationColor: new Color(0xd6ecec), attenuationDistance: 1.5, depthWrite: false, side: DoubleSide, envMapIntensity: 1.2 }),
     water: P({ color: 0xa9d1e0, roughness: 0.03, transparent: true, opacity: 0.62, ior: 1.33, clearcoat: 1, clearcoatRoughness: 0.03, depthWrite: false }),
     marks: T(new MeshStandardMaterial({ transparent: true, roughness: 0.6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })),
-    powder: M(0xf4f1e8, { roughness: 1 }),
+    powder: M(0xe6e1d2, { roughness: 1 }),
     jar: P({ color: 0xf1f0ea, roughness: 0.4, clearcoat: 0.25 }),
     tubLid: P({ color: 0x3a4a52, roughness: 0.45, clearcoat: 0.2, side: DoubleSide }),
     alginate: P({ color: 0xd6a3bb, roughness: 0.55, clearcoat: 0.12, sheen: 0.4, sheenColor: new Color(0xf2d0e0) }),
@@ -46,7 +46,7 @@ export function makeMaterials(T) {
     // The mix: updated live from mixState (consistency, gloss, heat) by scene.paint().
     mix: P({ color: 0xe9e6dc, roughness: 0.2, clearcoat: 0.9, clearcoatRoughness: 0.1, emissive: 0xff7a30, emissiveIntensity: 0 }),
     bench: P({ color: 0xffffff, roughness: 0.42, clearcoat: 0.18, clearcoatRoughness: 0.35 }),
-    towel: M(0xd2eaec, { roughness: 1, side: DoubleSide, emissive: 0x2a3a3c, emissiveIntensity: 0.25 }),
+    towel: M(0x7fc3c8, { roughness: 1, side: DoubleSide }),
   };
 }
 
@@ -71,7 +71,7 @@ export function applyTextures(mat, tex) {
   mat.rubber.normalScale = new Vector2(0.35, 0.35);
   set(mat.vibRubber, 'normalMap', rep(tex.rubberNormal, 4));
   set(mat.powder, 'normalMap', rep(tex.plasterNormal, 3, 2));
-  mat.powder.normalScale = new Vector2(1.4, 1.4);
+  mat.powder.normalScale = new Vector2(2.2, 2.2);
   set(mat.stone, 'normalMap', rep(tex.plasterNormal, 2));
   mat.stone.normalScale = new Vector2(0.5, 0.5);
 }

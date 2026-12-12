@@ -36,8 +36,15 @@ export function buildBowl(T, mat) {
   bowl.add(liquid);
 
   // Dry powder heap (grainy: vertex noise plus the plaster normal map).
-  const pileGeo = T(new SphereGeometry(0.34, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2));
-  grain(pileGeo, 0.012);
+  const pileGeo = T(new SphereGeometry(0.36, 64, 28, 0, Math.PI * 2, 0, Math.PI / 2));
+  // Heap shape: steep peak with a slumped, lumpy skirt, then fine grain on top.
+  const pp = pileGeo.attributes.position;
+  for (let i = 0; i < pp.count; i++) {
+    const x = pp.getX(i), y = pp.getY(i), z = pp.getZ(i), r = Math.hypot(x, z) / 0.36;
+    const lump = 1 + 0.12 * Math.sin(Math.atan2(z, x) * 5 + r * 6) * r;
+    pp.setXYZ(i, x * lump, y * (1.1 + 0.9 * (1 - r)), z * lump);
+  }
+  grain(pileGeo, 0.02);
   const pile = new Mesh(pileGeo, mat.powder);
   pile.position.y = 0.2; pile.scale.set(1, 0.001, 1);
   bowl.add(pile);

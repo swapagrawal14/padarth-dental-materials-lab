@@ -129,3 +129,5 @@
 @media (max-width: 899px) { .res-cols { grid-template-columns: 1fr 1fr; gap: 12px; } }
 @media (max-width: 420px) { .stepper li { font-size: 10.5px; } .res-head h2 { font-size: 22px; } }
 .lab [hidden] { display: none !important; }
+/* Invisible pointer areas over the bowl (stir) and measuring cylinder (pour). Extras: every action has a button too. */
+.hit { position: absolute; z-index: 2; border-radius: 50%; touch-action: none; -webkit-tap-highlight-color: transparent; }

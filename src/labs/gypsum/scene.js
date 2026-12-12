@@ -3,12 +3,15 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { buildProps } from './props.js';
 import { TEXTURE_FILES } from './props/materials.js';
 import { createTweens, lerp } from './anim.js';
+import { createPaste } from './paste.js';
+import { createStream } from './stream.js';
+import { createRig } from './camera.js';
 import { createRenderer } from '../../three/render.js';
 import { loadEnv, loadTexture, loadAll } from '../../three/loader.js';
 import { showLoading } from '../../ui/loading.js';
 
 const ENV_URL = 'media/env/studio_512.hdr';
-const WATER = new Color(0xc8d6d6), CREAM = new Color(0xe9e2c9), CHALK = new Color(0xf6f3ea), WARM = new Color(0xf0cfa6), SALIVA = new Color(0xe3c98a);
+const WATER = new Color(0x8fbcc2), CREAM = new Color(0xdcd2b0), CHALK = new Color(0xf2eee2), WARM = new Color(0xf0cfa6), SALIVA = new Color(0xe3c98a);
 const STONE = new Color(0xd9c47c);
 const tmp = new Color();
 
@@ -18,15 +21,21 @@ export function createScene(stage) {
   const disposables = [];
   const track = (o) => { disposables.push(o); return o; };
   const p = buildProps(track);
+  const paste = createPaste([p.mat.mix, p.mat.stone]);
+  p.flow = createStream(track, p.mat);
+  const frame = [];
   let scene = null, camera = null, controls = null, dead = false, envTex = null, ro = null, r = null, holder = null, loadBar = null, loadHost = null;
   const target = new Vector3(-0.2, 0.45, 0.15);
-  let zoom = 1, fit = () => {};
+  let zoom = 1, fit = () => {}, rig = null;
 
   // The shared renderer redraws every frame while the stage is on screen, so draw() is only a hook for the animations.
   const draw = () => {};
   const tweens = createTweens(draw);
 
   const animate = (dt, t) => {
+    paste.update(dt, t);
+    p.pops.update(dt);
+    for (const f of frame) f(dt, t);
     if (p.steam.visible) {
       p.puffs.forEach((m, i) => {
         const k = (t * 0.45 + i / p.puffs.length) % 1;
@@ -60,7 +69,7 @@ export function createScene(stage) {
     key.shadow.mapSize.set(2048, 2048);
     key.shadow.radius = 5; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
     Object.assign(key.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, near: 1, far: 20 });
-    scene.add(key, p.ground, p.wall, p.towel, p.blobs, p.extras, p.bowl, p.cyl, p.stream, p.jar, p.scoop, p.spatula, p.vib);
+    scene.add(key, p.ground, p.wall, p.towel, p.blobs, p.extras, p.bowl, p.cyl, p.stream, p.flow.mesh, p.jar, p.scoop, p.spatula, p.vib);
 
     camera = new PerspectiveCamera(32, 4 / 3, 0.1, 80);
     controls = new OrbitControls(camera, canvas);
@@ -83,6 +92,7 @@ export function createScene(stage) {
     };
     camera.position.copy(target).add(new Vector3(0, 0.8, 1).normalize().multiplyScalar(9));
     fit();
+    rig = createRig({ camera, controls, tweens, getZoom: () => zoom, setZoom: (z) => { zoom = z; }, fit });
     r.setScene(scene, camera);
     r.start((dt, t) => animate(dt, t));
     ro = new ResizeObserver(fit);
@@ -119,10 +129,11 @@ export function createScene(stage) {
     p.mat.stone.emissive.set(0xff7a30); p.mat.stone.emissiveIntensity = heat * 0.4;
     m.roughness = 0.92 - 0.8 * gloss;
     m.clearcoat = gloss * 0.9;
-    m.opacity = 1;
+    m.opacity = lerp(0.5, 1, Math.min(1, cons * 3));
+    paste.look({ cons, gloss, heat });
     m.emissiveIntensity = heat * 0.55;
     // watery stage: lower and wider; thick: heaped dome
-    if (!trayOnly) p.liquid.scale.set(lerp(0.96, 0.88, cons), Math.max(0.01, vol * (0.1 + 0.42 * cons + wet * 0.2)), lerp(0.96, 0.88, cons));
+    if (!trayOnly) p.liquid.scale.set(lerp(0.96, 0.88, cons), Math.max(0.01, vol * (0.1 + 0.8 * cons + wet * 0.2)), lerp(0.96, 0.88, cons));
     p.liquid.visible = vol > 0.02 && !trayOnly;
     draw();
   };
@@ -130,6 +141,7 @@ export function createScene(stage) {
   const dispose = () => {
     dead = true;
     tweens.dispose();
+    p.pops.dispose(); p.flow.dispose();
     ro && ro.disconnect();
     controls && controls.dispose();
     disposables.forEach((d) => d.dispose && d.dispose());
@@ -140,12 +152,20 @@ export function createScene(stage) {
     holder && holder.remove();
   };
 
-  // Glide the camera to look at a point (world coords) at a zoom factor of the fitted distance.
-  const focus = (pt, z, dur = 0.9) => {
-    if (!controls) return Promise.resolve();
-    const from = controls.target.clone(), z0 = zoom, to = new Vector3(...pt);
-    return tweens.run(dur, (k) => { controls.target.lerpVectors(from, to, k); zoom = lerp(z0, z, k); fit(); });
+  // Eased camera move to a named pose (see camera.js) or {target, zoom, az, polar}.
+  const pose = (name, dur = 0.8) => (rig ? rig.to(name, dur) : Promise.resolve());
+  const focus = (pt, z, dur = 0.9) => pose({ target: pt, zoom: z }, dur);
+  const home = () => pose('home', 0.6);
+
+  // Screen-space circle (px, relative to the stage) around a prop, for the pointer hit areas.
+  const v = new Vector3(), v2 = new Vector3();
+  const screenRect = (obj, radius) => {
+    if (!camera) return null;
+    const sw = stage.clientWidth, sh = stage.clientHeight;
+    obj.getWorldPosition(v); v2.copy(v).addScaledVector(new Vector3().setFromMatrixColumn(camera.matrixWorld, 0), radius);
+    v.project(camera); v2.project(camera);
+    const x = (v.x + 1) / 2 * sw, y = (1 - v.y) / 2 * sh;
+    return { x, y, r: Math.abs((v2.x - v.x) / 2 * sw) };
   };
-  const home = () => focus([target.x, target.y, target.z], 1, 0.6);
-  return { ok, p, paint, draw, dispose, focus, home, tween: tweens.run, flush: tweens.flush };
+  return { ok, p, paste, pose, screenRect, onFrame: (f) => frame.push(f), paint, draw, dispose, focus, home, tween: tweens.run, flush: tweens.flush };
 }

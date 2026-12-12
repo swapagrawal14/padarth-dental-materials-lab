@@ -8,6 +8,8 @@ import { createPanel } from './panel.js';
 import { renderResult, starIcon } from './result.js';
 import { getStars, saveStars, saveL1, loadL1 } from './progress.js';
 import * as act from './actions.js';
+import { createInteract } from './interact.js';
+import { play as sfx, haptic } from '../../ui/sound.js';
 
 const STEPS = [
   { label: 'Measure water', btn: 'Pour water into bowl', hint: 'Choose product, W/P, water temperature and additive. The cylinder shows the water.' },
@@ -32,6 +34,12 @@ export function renderLab(el, { level, query = {} }) {
   const glMsg = h('p', { class: 'gl-msg' }, 'Your browser could not start 3D graphics. You can still run every step; the numbers and the result card work as usual.');
   stage.append(hud, glMsg);
   const S = createScene(stage);
+  const interact = createInteract(stage, S, {
+    canStir: () => alive && !busy && step >= 1 && step <= 3 && S.p.liquid.visible,
+    canPour: () => alive && !busy && step === 0,
+    onPour: () => advance(),
+  });
+  S.ok && S.onFrame((dt, t) => interact.update(dt, t));
   const panel = createPanel(onChange);
 
   const goal = h('section', { class: 'goal card' });
@@ -112,6 +120,7 @@ export function renderLab(el, { level, query = {} }) {
   async function timeLapse() {
     const end = result.noSet ? 20 : result.settingTime * 1.7;
     skipBtn.hidden = false; skip = false;
+    S.pose('set', 0.9);
     const mark = result.noSet ? '' : `initial set at ${fmtTime(result.settingTime)}`;
     const tint = result.flags.includes('contaminated') ? 1 : 0;
     await S.tween(8, (t) => {
@@ -156,6 +165,8 @@ export function renderLab(el, { level, query = {} }) {
       if (lv.n === 4) o.lead = outcome.pass ? 'Rinsed and disinfected, the die is hard and smooth.' : 'Rinse and disinfect the impression before pouring.';
       if (lv.n === 5) o.lead = lv.boss.card.text;
     }
+    const good = o.outcome ? o.outcome.pass : run.grade.pass;
+    sfx(good ? 'chime' : 'buzz', { volume: 0.6 }); haptic(good ? [30, 50, 30] : [80]);
     resultView = renderResult(o);
     slot.replaceChildren(resultView.el);
     goal.hidden = true;
@@ -172,6 +183,7 @@ export function renderLab(el, { level, query = {} }) {
   startStage();
   return () => {
     alive = false;
+    interact.dispose();
     resultView && resultView.destroy();
     S.dispose();
   };
