@@ -6,6 +6,7 @@ import { buildCylinder } from './props/cylinder.js';
 import { buildPowder } from './props/powder.js';
 import { buildVibrator } from './props/vibrator.js';
 import { buildTray } from './props/tray.js';
+import { createPops } from './bubbles.js';
 import { buildBench } from './props/bench.js';
 
 // Builds the lab bench props. Returns the groups and materials the actions animate (handle names are used by actions.js).
@@ -34,6 +35,7 @@ export function buildProps(track) {
   bubbles.count = 0;
   bubbles.position.set(tray.position.x, 0, tray.position.z);
   vib.add(bubbles);
+  const pops = createPops(T, mat, vib, bubbles.position);
 
   const bench = buildBench(T, mat);
   bench.addBlob(bowl, 2.2, 2.2, 0.9, { y: 0 });
@@ -48,7 +50,7 @@ export function buildProps(track) {
   return {
     mat, ground: bench.ground, wall: bench.wall, towel: bench.towel, blobs: bench.blobs, updateBlobs: bench.updateBlobs, extras,
     bowl, liquid, pile, lid, spatula, cyl, cwater, tube, stream, cylHome, jar, jmound, scoop, sheap, scoopHome,
-    vib, tray, fill, smear, bubbles, steam, puffs, dummy: new Object3D(),
+    vib, tray, fill, smear, bubbles, pops, steam, puffs, dummy: new Object3D(),
     applyTextures: (tex) => applyTextures(mat, tex),
   };
 }

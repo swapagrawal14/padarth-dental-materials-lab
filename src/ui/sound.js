@@ -58,3 +58,29 @@ export function haptic(pattern = 20) {
   if (!on || typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
   try { navigator.vibrate(pattern); } catch { /* ignore */ }
 }
+
+// Looping sound (vibrator hum, spatula scrape). Returns { stop() }. A no-op while sound is off.
+export function loop(name, { volume = 0.5 } = {}) {
+  let src = null, gain = null, stopped = false;
+  (async () => {
+    if (!on) return;
+    const c = audio();
+    if (!c) return;
+    if (c.state === 'suspended') c.resume().catch(() => {});
+    let b = buffer(name);
+    if (b && typeof b.then === 'function') b = await b;
+    if (!b || !on || stopped) return;
+    src = c.createBufferSource(); gain = c.createGain();
+    src.buffer = b; src.loop = true; gain.gain.value = volume;
+    src.connect(gain).connect(c.destination);
+    src.start();
+  })();
+  return {
+    stop() {
+      stopped = true;
+      if (!src) return;
+      try { gain.gain.setTargetAtTime(0, ctx.currentTime, 0.05); src.stop(ctx.currentTime + 0.3); } catch { /* already stopped */ }
+      src = null;
+    },
+  };
+}
