@@ -1,0 +1,30 @@
+/* Page transitions, tap feedback, popping numbers. Everything here is switched off for prefers-reduced-motion. */
+main.enter { animation: page-in .26s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.xp-pop { display: inline-block; margin-left: 10px; padding: 1px 10px; border-radius: 99px; background: var(--gold); color: #2a1a10; font-size: 13px; font-weight: 800; animation: xp-pop .5s cubic-bezier(.2,.9,.3,1.4) both; }
+@keyframes xp-pop { from { opacity: 0; transform: translateY(8px) scale(.6); } to { opacity: 1; transform: none; } }
+.score-row { display: flex; align-items: center; gap: var(--s3); }
+.score-row .xp-total { color: var(--gold); font-weight: 800; font-size: 20px; }
+.card.mode .illus-box.mini .illus { width: 90px; }
+.coming .illus { margin-bottom: var(--s1); }
+.atlas-empty .illus { width: 150px; }
+.opt { transition: transform .15s, border-color .15s, background .15s; }
+.opt:not(:disabled):active { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  main.enter, .toast, .xp-pop, .result, .res-head .stars .on { animation: none !important; }
+  .ring-arc, .track .fill { transition: none !important; }
+  a.card:hover, a.card:active, .card.mode:hover, .set-btn:hover { transform: none !important; }
+  .confetti { display: none; }
+}
+.card-ico { width: 40px; height: 40px; border-radius: 10px; flex: none; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.atlas-card { position: relative; }
+.atlas-card .card-ico { position: absolute; right: 12px; top: 12px; }
+.atlas-card { padding-right: 64px; }
+.set-btn { position: relative; padding-right: 56px; }
+.set-btn .card-ico { position: absolute; right: 10px; top: 10px; }
+.total-row { display: flex; align-items: center; gap: 10px; }
+.lab-card.soon { align-items: flex-start; }
+.lab-card.soon .illus { width: 140px; }
+.lab-card.soon .badge { background: var(--note-bg); color: var(--ink2); }
+.atlas-empty { display: grid; justify-items: center; gap: 8px; }
+.atlas-empty[hidden] { display: none; }

@@ -24,7 +24,7 @@ export function createScene(stage) {
   const paste = createPaste([p.mat.mix, p.mat.stone]);
   p.flow = createStream(track, p.mat);
   const frame = [];
-  let scene = null, camera = null, controls = null, dead = false, envTex = null, ro = null, r = null, holder = null, loadBar = null, loadHost = null;
+  let scene = null, camera = null, controls = null, dead = false, envTex = null, ro = null, r = null, holder = null, loadBar = null, loadHost = null, themeLook = null;
   const target = new Vector3(-0.2, 0.45, 0.15);
   let zoom = 1, fit = () => {}, rig = null;
 
@@ -94,6 +94,16 @@ export function createScene(stage) {
     fit();
     rig = createRig({ camera, controls, tweens, getZoom: () => zoom, setZoom: (z) => { zoom = z; }, fit });
     r.setScene(scene, camera);
+    // Dark theme: lower exposure and a darker backdrop so the bench is not glaring.
+    themeLook = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      r.renderer.toneMappingExposure = dark ? 0.75 : 1.2;
+      p.mat.bench.color.set(dark ? 0x8d9ea2 : 0xffffff);
+      scene.environmentIntensity = dark ? 0.55 : 1.0;
+      p.wall.material.color.set(dark ? 0x4d5d62 : 0xd8d8d8);
+    };
+    themeLook();
+    document.addEventListener('padarth-theme', themeLook);
     r.start((dt, t) => animate(dt, t));
     ro = new ResizeObserver(fit);
     ro.observe(stage);
@@ -143,6 +153,7 @@ export function createScene(stage) {
     tweens.dispose();
     p.pops.dispose(); p.flow.dispose();
     ro && ro.disconnect();
+    themeLook && document.removeEventListener('padarth-theme', themeLook);
     controls && controls.dispose();
     disposables.forEach((d) => d.dispose && d.dispose());
     if (loadBar) loadBar.done();
