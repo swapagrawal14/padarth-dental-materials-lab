@@ -1,0 +1,68 @@
+import { h } from '../ui/dom.js';
+import { SETS } from '../data/sets.js';
+import { hinglish } from '../ui/state.js';
+import { reviewBadge } from '../atlas/parts.js';
+
+// One question at a time. State lives here so a Hinglish toggle re-renders without losing the answer.
+export function runQuiz(el, { questions, onDone, onExit }) {
+  const results = [];
+  let i = 0;
+  let chosen = null;
+
+  const next = () => {
+    if (i + 1 >= questions.length) return onDone(results);
+    i++; chosen = null; draw(true);
+  };
+
+  const answer = (k) => {
+    if (chosen !== null) return;
+    chosen = k;
+    results.push({ q: questions[i], correct: k === questions[i].answer });
+    draw(false);
+  };
+
+  function draw(focusQ) {
+    const q = questions[i];
+    const s = SETS.find((x) => x.n === q.set);
+    const done = chosen !== null;
+    const ok = done && chosen === q.answer;
+    const opts = q.options.map((o, k) => {
+      const cls = ['opt', done && k === q.answer ? 'right' : '', done && k === chosen && k !== q.answer ? 'wrong' : ''].join(' ').trim();
+      return h('button', { type: 'button', class: cls, disabled: done, 'aria-pressed': done && k === chosen ? 'true' : 'false', onclick: () => answer(k) },
+        h('span', { class: 'key', 'aria-hidden': 'true' }, String.fromCharCode(65 + k)), h('span', null, o),
+        done && k === q.answer ? h('span', { class: 'sr' }, ' (correct answer)') : null);
+    });
+    const hi = hinglish();
+    const root = h('section', { class: 'trap-quiz', style: `--c:${s.color}` },
+      h('div', { class: 'quiz-top' },
+        h('button', { type: 'button', class: 'btn ghost', onclick: onExit }, 'Quit'),
+        h('span', { class: 'progress', role: 'status' }, `Question ${i + 1} of ${questions.length}`)),
+      h('div', { class: 'bar', 'aria-hidden': 'true' }, h('i', { style: `width:${(i / questions.length) * 100}%` })),
+      h('div', { class: 'tags' },
+        h('span', { class: 'set-tag' }, `Set ${s.n} · ${s.name}`),
+        h('span', { class: 'badge pyq' }, 'PYQ-style'),
+        q.bouncer ? h('span', { class: 'badge bouncer' }, 'Bouncer') : null,
+        q.underReview ? reviewBadge() : null),
+      h('h1', { class: 'q', tabindex: '-1', id: 'trap-q' }, q.q),
+      h('div', { class: 'opts', role: 'group', 'aria-label': 'Answer options' }, opts),
+      h('div', { class: 'feedback', 'aria-live': 'polite' },
+        done ? [
+          h('p', { class: `verdict ${ok ? 'ok' : 'bad'}` }, ok ? 'Correct' : `Wrong. Correct answer: ${q.options[q.answer]}`),
+          h('p', { class: 'why' }, q.why),
+          h('div', { class: 'mnemonic' },
+            h('strong', { class: 'tag' }, hi ? 'Mnemonic · Hinglish' : 'Mnemonic'),
+            h('p', null, hi ? q.mnemonic.hi : q.mnemonic.en)),
+          h('div', { class: 'actions' },
+            h('a', { class: 'btn ghost', href: `#/atlas/${q.atlasId}` }, 'Read in Atlas'),
+            h('button', { type: 'button', class: 'btn', id: 'trap-next', onclick: next }, i + 1 >= questions.length ? 'See score' : 'Next'))
+        ] : null));
+    el.replaceChildren(root);
+    if (focusQ) document.getElementById('trap-q').focus({ preventScroll: true });
+    else if (done) document.getElementById('trap-next').focus({ preventScroll: true });
+  }
+
+  const onToggle = () => draw(false);
+  document.addEventListener('hinglish', onToggle);
+  draw(true);
+  return () => document.removeEventListener('hinglish', onToggle);
+}

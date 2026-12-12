@@ -51,6 +51,7 @@ export function renderAtlasDetail(el, id) {
     h('h2', null, 'Key facts'), factsTable(t),
     t.causeFix ? [h('h2', null, 'Cause ', h('span', { class: 'arrow', 'aria-label': 'to', html: ARROW }), ' fix'), causeFixTable(t.causeFix)] : null,
     t.traps.length ? [h('h2', null, 'Traps'), ...t.traps.map(trapBox)] : null,
-    t.relatedLab ? h('a', { class: 'btn', href: '#/labs' }, 'Try it in the lab') : null));
+    t.relatedLab ? h('a', { class: 'btn', href: '#/labs' }, 'Try it in the lab') : null,
+    h('a', { class: 'btn test-yourself', href: `#/traps?mode=set&set=${t.set}` }, `Test yourself · Set ${t.set}`)));
   document.title = `${t.title} · Padarth — Dental Materials Lab`;
 }
