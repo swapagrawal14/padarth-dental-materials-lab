@@ -82,7 +82,7 @@ export function stressGraph() {
     resBtn.setAttribute('aria-pressed', String(st.res)); toughBtn.setAttribute('aria-pressed', String(st.tough));
     const k = STRESS_POINTS.find((p) => p.key === st.point);
     readout.textContent = k ? `${m.name}: ${k.label}. ${k.hint}` : `${m.name}: ${m.note} Tap a point on the curve or a button below.`;
-    caption.textContent = `Steepest slope = most rigid = ceramic (Ghamandi Kid). Slope of ${m.name}: ${slope(m).toFixed(1)}, ceramic: ${slope(STRESS[0]).toFixed(1)} (teaching units).`;
+    caption.textContent = `Steepest slope = most rigid = ceramic (Ghamandi Kid). ${m.id === 'ceramic' ? `Slope of Ceramic: ${slope(m).toFixed(1)}` : `Slope of ${m.name}: ${slope(m).toFixed(1)}, ceramic: ${slope(STRESS[0]).toFixed(1)}`} (teaching units).`;
     view.redraw();
   }
   const picks = h('div', { class: 'chips', role: 'group', 'aria-label': 'Material' }, STRESS.map((m) =>

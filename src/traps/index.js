@@ -17,6 +17,7 @@ export function renderTraps(el, { query = {} } = {}) {
     end();
     window.scrollTo(0, 0);
     const d = load();
+    const wrongCount = d.wrong.length;
     const best = (m) => (d.best[m] ? `Best ${d.best[m].score}/${d.best[m].total}` : 'No score yet');
     const card = (m, title, text, extra, disabled) => h('button', { type: 'button', class: 'card mode', disabled, onclick: () => start(m, extra) },
       h('h3', null, title), h('p', null, text), h('span', { class: 'best small muted' }, disabled ? 'Answer a question wrong first' : best(m)));
@@ -26,12 +27,13 @@ export function renderTraps(el, { query = {} } = {}) {
       h('p', { class: 'lead' }, 'MDS-style bouncers with instant explanations. Questions are PYQ-style, written from the cheat codes.'),
       h('div', { class: 'modes' },
         card('quick', 'Quick 10', 'Ten random questions from all Sets.'),
-        card('bouncer', 'Bouncers only', `The ${TRAPS.filter((q) => q.bouncer).length} trap lines from the cheat codes.`),
-        card('wrong', 'Wrong-only retry', d.wrong.length ? `${d.wrong.length} question${d.wrong.length > 1 ? 's' : ''} to fix.` : 'Retry what you got wrong.', null, !d.wrong.length)),
+        card('bouncer', 'Bouncers only', `The ${TRAPS.filter((q) => q.bouncer).length} TRAP lines from the cheat codes.`),
+        card('wrong', 'Wrong-only retry', wrongCount ? `${wrongCount} question${wrongCount > 1 ? 's' : ''} to fix.` : 'Retry what you got wrong.', null, !wrongCount)),
       h('h2', null, 'Set-wise'),
-      h('p', { class: 'muted small' }, `Best: ${d.best.set ? `${d.best.set.score}/${d.best.set.total}` : 'no score yet'}`),
+      h('p', { class: 'muted small' }, 'Each Set keeps its own best score.'),
       h('div', { class: 'setpick' }, SETS.map((s) => h('button', { type: 'button', class: 'set-btn', style: `--c:${s.color}`, onclick: () => start('set', { set: s.n }) },
-        h('span', { class: 'num' }, `SET ${s.n}`), h('span', null, s.name), h('span', { class: 'small muted' }, `${TRAPS.filter((q) => q.set === s.n).length} questions`))))));
+        h('span', { class: 'num' }, `SET ${s.n}`), h('span', null, s.name), h('span', { class: 'small muted' }, `${TRAPS.filter((q) => q.set === s.n).length} questions`),
+        h('span', { class: 'small muted best' }, d.best.set[s.n] ? `Best ${d.best.set[s.n].score}/${d.best.set[s.n].total}` : 'No score yet'))))));
   }
 
   function start(mode, opts = {}) {
@@ -50,7 +52,7 @@ export function renderTraps(el, { query = {} } = {}) {
       onDone: (results) => {
         end();
         window.scrollTo(0, 0);
-        record(mode, results);
+        record(mode, results, opts.set);
         renderEnd(el, {
           results, label: LABELS[mode],
           onRetryOne: (q) => play('retry', [prepareOne(q)], opts),

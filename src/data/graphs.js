@@ -11,7 +11,7 @@ export const STRESS_SOURCE = SHAPE;
 // points: [strain, stress] on 0..1 axes (normalised). marks: index into points for each labelled point.
 export const STRESS = [
   { id: 'ceramic', name: 'Ceramic', color: '#5b4a8a',
-    points: [[0, 0], [0.27, 0.86], [0.29, 0.92], [0.3, 0.95]], marks: { pl: 1, el: 1, ys: 2, uts: 3, fr: 3 },
+    points: [[0, 0], [0.2, 0.86], [0.22, 0.92], [0.23, 0.95]], marks: { pl: 1, el: 1, ys: 2, uts: 3, fr: 3 },
     note: 'Brittle: almost no plastic zone, so every point bunches at the end.', source: SHAPE, reviewed: false },
   { id: 'cocr', name: 'Co-Cr', color: '#3b5ba5',
     points: [[0, 0], [0.12, 0.42], [0.14, 0.48], [0.2, 0.62], [0.4, 0.82], [0.58, 0.9], [0.66, 0.78]], marks: { pl: 1, el: 2, ys: 3, uts: 5, fr: 6 },

@@ -16,7 +16,7 @@ export default [
   tf(7, 'gypsum-products', 'Gypsum', 'A higher water to powder ratio gives a stronger gypsum product.', false, 'Ulta rule: more W/P gives weaker gypsum and more setting expansion.'),
   mc(7, 'gypsum-products', 'Gypsum', 'What is the W/P ratio of Type II plaster?', ['0.45', '0.22', '0.30', '0.60'], 0, 'Type II plaster: 0.45.'),
   mc(7, 'gypsum-products', 'Gypsum', 'What is the W/P ratio of Type IV die stone?', ['0.22', '0.45', '0.30', '0.60'], 0, 'Type IV die stone: 0.22.'),
-  mc(7, 'gypsum-products', 'Gypsum', 'What happens when gypsum is placed in boiling water at 100 °C?', ['No reaction', 'It sets faster', 'It dissolves', 'It expands'], 0, 'There is no reaction.', 'b'),
+  mc(7, 'gypsum-products', 'Gypsum', 'What happens when gypsum is placed in boiling water at 100 °C?', ['No reaction', 'It sets faster', 'It dissolves', 'It expands'], 0, 'There is no reaction.'),
   mc(7, 'accelerators-retarders', 'Gypsum', 'Which of these is an accelerator of gypsum setting?', ['K2SO4', 'Borax', 'Saliva', 'Blood'], 0, 'K2SO4 is an accelerator. Borax, blood and saliva retard.'),
   mc(7, 'accelerators-retarders', 'Gypsum', 'Which of these is a retarder of gypsum setting?', ['Borax', 'K2SO4', 'Slurry water', 'Tap water Ca/Mg ions'], 0, 'Borax retards.'),
   mc(7, 'investments', 'Investments', 'Which investment is used for gold alloys?', ['Gypsum bonded', 'Phosphate bonded', 'Silica bonded', 'Ethyl silicate only'], 0, 'Gold alloys use gypsum-bonded investment.'),
@@ -45,7 +45,7 @@ export default [
   mc(10, 'advanced-impressions', 'Impressions', 'Which impression material is used for cleft palate?', ['Heavy body silicone', 'Alginate', 'Plaster', 'Wax'], 0, 'Heavy body silicone.'),
   mc(10, 'advanced-impressions', 'Impressions', 'Palladium in addition silicone absorbs which gas?', ['H2', 'O2', 'CO2', 'N2'], 0, 'Palladium absorbs hydrogen.'),
   mc(10, 'advanced-impressions', 'Impressions', 'Which impression material has the shortest shelf life?', ['Condensation silicone', 'Alginate', 'Addition silicone', 'Polyether'], 0, 'Condensation silicone, not alginate.', 'b'),
-  mc(10, 'bonding', 'Bonding', 'As written in the notes, the most common monomer in universal adhesives is which?', ['Bis-GMA', 'HEMA only', 'TEGDMA', 'Hydroquinone'], 0, 'The notes say Bis-GMA. This is flagged for review, because HEMA and 10-MDP are also very common.', 'bu'),
+  mc(10, 'bonding', 'Bonding', 'As written in the notes, the most common monomer in universal adhesives is which?', ['Bis-GMA', 'HEMA only', 'TEGDMA', 'Hydroquinone'], 0, 'The notes say Bis-GMA. This is flagged for review, because HEMA and 10-MDP are also very common.', 'u'),
   mc(10, 'bonding', 'Bonding', 'A dentin bonding agent (DBA) has which kind of groups?', ['Both hydrophilic and hydrophobic', 'Hydrophilic only', 'Hydrophobic only', 'Neither'], 0, 'DBA has hydrophilic and hydrophobic parts.'),
   mc(10, 'bonding', 'Bonding', 'HEMA vapour is reported to alter which cell function?', ['Neutrophil function', 'Osteoblast function', 'Platelet function', 'Red cell function'], 0, 'HEMA vapour alters neutrophil function.'),
 ];
