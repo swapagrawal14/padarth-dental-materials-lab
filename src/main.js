@@ -1,8 +1,10 @@
 import { initShell, setActiveNav } from './ui/shell.js';
-import { renderHome, renderComingSoon, renderNotFound } from './ui/pages.js';
+import { renderHome, renderNotFound } from './ui/pages.js';
 import { renderAtlas } from './atlas/index.js';
 import { renderTraps } from './traps/index.js';
 import { renderGraphs } from './graphs/index.js';
+import { renderLabs } from './labs/index.js';
+import { renderLab } from './labs/gypsum/index.js';
 
 const main = document.getElementById('main');
 let cleanup = null;
@@ -16,10 +18,6 @@ function parse() {
   return { parts: path.split('/').filter(Boolean).map(safeDecode), query: Object.fromEntries(new URLSearchParams(qs)) };
 }
 
-const SOON = {
-  labs: ['Labs', 'Gypsum, casting and more are coming. You will mix, cast and cure, then see why.'],
-};
-
 function route() {
   if (cleanup) { try { cleanup(); } catch { /* ignore */ } cleanup = null; }
   const { parts, query } = parse();
@@ -32,7 +30,8 @@ function route() {
   else if (section === 'atlas' && parts.length <= 2) cleanup = renderAtlas(main, { id, query });
   else if (section === 'traps' && parts.length === 1) cleanup = renderTraps(main, { query });
   else if (section === 'graphs' && parts.length === 1) cleanup = renderGraphs(main);
-  else if (SOON[section] && parts.length === 1) renderComingSoon(main, ...SOON[section]);
+  else if (section === 'labs' && parts.length === 1) cleanup = renderLabs(main);
+  else if (section === 'lab' && id === 'gypsum' && parts.length <= 3) cleanup = renderLab(main, { level: parts[2], query });
   else renderNotFound(main);
 }
 
