@@ -1,44 +1,95 @@
-# Padarth — Dental Materials Lab
+<p align="center">
+  <img src="docs/media/banner.png" alt="Padarth: Dental Materials Lab. Mix it. Cast it. Cure it. Break it. Then learn why." width="100%">
+</p>
 
-A free, browser-based, learn-by-doing lab for dental materials, built for BDS students and MDS aspirants. Mix it, cast it, cure it, break it, and see why it went right or wrong.
+<h3 align="center">Dental materials, learnt by doing.</h3>
+<p align="center">A free, browser-based lab for BDS students and MDS aspirants: do the procedure, change the variables, see the consequence, then remember why.</p>
 
-Status: v0.1 (shell, design system, Atlas, Traps, Graphs, Lab 1 Mishran). See [SPEC.md](SPEC.md) for the plan and [AGENTS.md](AGENTS.md) for contributor (and AI agent) rules.
+<p align="center">
+  <img alt="version" src="https://img.shields.io/badge/version-v0.1-0f5a5e?style=flat-square">
+  <img alt="three.js" src="https://img.shields.io/badge/three.js-3D%20labs-17262a?style=flat-square">
+  <img alt="no tracking" src="https://img.shields.io/badge/runtime%20network-none-2e7d5b?style=flat-square">
+  <img alt="phone first" src="https://img.shields.io/badge/phone-first-d65c48?style=flat-square">
+  <img alt="Hinglish" src="https://img.shields.io/badge/tips-English%20%2B%20Hinglish-c9932e?style=flat-square">
+</p>
 
-## What exists
-- App shell: hash router (`#/`, `#/labs`, `#/atlas`, `#/atlas/<id>`, `#/traps`, `#/graphs`), top bar on desktop, bottom tab bar on phones, "Hinglish tips" toggle (saved in localStorage).
-- Design system in `src/styles/tokens.css` (one colour per Set, 8 px spacing, 44 px touch targets).
-- Home with a Three.js rubber mixing bowl hero (pauses off screen, static image if WebGL is unavailable), three cards and the 10 Sets.
-- Atlas: 27 topics across 10 Sets with search, Set filter chips, key facts, mnemonics (English or Hinglish), TRAP / BOUNCER boxes, and cause → fix tables for casting defects and denture porosities. Items awaiting review show an "Under review" badge.
-- Traps (`#/traps`): 87 PYQ-style questions (written from the cheat codes, not copied from papers) with four modes: Quick 10, Set-wise, Wrong-only retry and Bouncers only (just the 5 TRAP lines of the notes). Instant feedback, explanation, mnemonic (Hinglish aware), a link back to the Atlas, and an end screen with score, per-Set bar and a wrong list with Retry. Only the best score per mode (per Set for Set-wise) and the wrong question ids (stable ids, unknown ones ignored) are saved in localStorage (`padarth.traps`). Every Atlas topic ends with a "Test yourself" button that opens Set-wise for its Set (`#/traps?mode=set&set=N`). Questions live in `src/data/traps.js` (parts in `src/data/traps/`), all `reviewed:false`.
-- Graphs (`#/graphs`): four canvas graphs, sharp on high-DPI screens. Stress-strain explorer (six materials, tap a point to label proportional limit, elastic limit, yield strength, UTS and fracture; shade resilience "gadda" and toughness "wrestler"), viscosity vs shear rate with a "shake the ketchup" slider, the gypsum Ulta Rule W/P slider (0.20 to 0.55, Type II plaster 0.45, Type IV die stone 0.22) and a CTE bar chart. Each has a "What to remember" box with a Hinglish tip. All curves are teaching shapes, not measured data. Numbers live in `src/data/graphs.js` with `reviewed:false`.
-- Labs (`#/labs`): the lab index with per-level stars. Lab 1 Mishran (Gypsum) is playable at `#/lab/gypsum/<level>` (1 to 5): Perfect die, Ulta Rule, Speed controls, Contamination and Boss case. You do the procedure on a 3D bench (water, powder, mix, vibrate, pour), change W/P, product, water temperature, additive, mixing and vibration, watch the time-lapse, then get a result card with strength, setting expansion, porosity, surface, stars, a Why section and a Hinglish tip. Stars are saved in localStorage (`padarth.lab.gypsum.stars`). The scene pauses off screen, caps devicePixelRatio at 2 and shows a message if WebGL is missing. The model is a pure function in `src/labs/gypsum/model.js`; every number is a teaching approximation (`reviewed:false`, see [REVIEW.md](REVIEW.md)). Atlas gypsum topics link to the lab with "Try it in the lab".
-- Traps explanations ("why") give a real reason for each answer, not just a repeat of it.
+<p align="center">
+  <img src="docs/media/showcase-phone.png" alt="Padarth on a phone: Home, Gypsum Lab, Traps and Graphs" width="100%">
+</p>
 
-## Run it
-```
+---
+
+## ✨ What's inside
+
+| | Module | What you do |
+|---|---|---|
+| 🧪 | **Labs** | Work a real procedure on a 3D bench. Lab 1 **Mishran** (Gypsum) is live with 5 levels: Perfect die, Ulta Rule, Speed controls, Contamination and a Boss case. |
+| 📖 | **Atlas** | 27 topics across all 10 Sets: key facts, nicknames like *Ghamandi Kid* and *Ketchup Logic*, Hinglish mnemonics, TRAP boxes and cause → fix tables. |
+| 🎯 | **Traps** | 87 PYQ-style bouncers with instant feedback, a real "why" for every answer, and four modes: Quick 10, Set-wise, Wrong-only retry and Bouncers only. |
+| 📈 | **Graphs** | Play with stress-strain curves (resilience *gadda*, toughness *wrestler*), shake the ketchup on a viscosity graph, slide gypsum W/P and compare CTE. |
+
+Flip the **Hinglish tips** switch anywhere and every mnemonic speaks your language.
+
+## 🧪 Lab 1: Mishran (Gypsum)
+
+<p align="center">
+  <img src="docs/screenshots/lab-gypsum-l1-moment-1280x800.png" alt="Gypsum lab bench" width="49%">
+  <img src="docs/screenshots/lab-gypsum-l2-result-1280x800.png" alt="Gypsum lab result card" width="49%">
+</p>
+
+Pick the product (Type II, III or IV), set the W/P ratio, water temperature, additive (K2SO4, slurry, borax, saliva...), mixing and vibration. Measure, mix, vibrate, pour, watch the time-lapse, then read the result card: strength, setting expansion, porosity, surface, stars and the reason behind it.
+
+## 📸 More screens
+
+<p align="center">
+  <img src="docs/screenshots/atlas-index-1280x800.png" alt="Atlas index" width="49%">
+  <img src="docs/screenshots/atlas-detail-casting-defects-1280x800.png" alt="Casting defects cause and fix" width="49%">
+  <img src="docs/screenshots/traps-question-feedback-1280x800.png" alt="Traps feedback" width="49%">
+  <img src="docs/screenshots/graphs-stress-strain-1280x800.png" alt="Stress-strain explorer" width="49%">
+</p>
+
+## 🗺️ Roadmap
+
+| Lab | Topic | Status |
+|---|---|---|
+| L1 Mishran | Gypsum | ✅ Live |
+| L6 Dhalaai | Casting and defects | 🔜 Next |
+| L2 to L10 | Impressions, acrylic, ceramics, cements, amalgam, soldering, bonding and more | 🛠️ Planned |
+
+Full plan in [SPEC.md](SPEC.md). Facts still waiting for a clinical check are listed in [REVIEW.md](REVIEW.md) and show an **Under review** badge in the app.
+
+## 🚀 Run it
+
+```bash
 npm install
 npm run build   # bundles app.js + app.css and copies the site into public/
 npm test        # node tests for the gypsum lab model and levels
-npm run dev     # serves the repo root locally; run npm run build after editing src/
+npm run dev     # local server
 ```
-Only `three` and `esbuild` are used. Fonts (Inter, mono) are self-hosted; there are no runtime network requests.
 
-## Layout
+Only `three` and `esbuild`. Fonts are self-hosted and the app makes no network requests at runtime.
+
+<details>
+<summary><b>Project layout and adding content</b></summary>
+
 ```
 index.html  build.mjs  vercel.json
-src/main.js          router + boot
-src/ui/              shell, pages, state, dom helpers
-src/three/hero.js    hero scene
-src/styles/          tokens.css + component CSS
-src/data/sets.js     the 10 Sets (names, colours)
-src/data/materials/  one module per Set (set01-properties.js ... set10-bonding.js)
-fonts/ media/ docs/
+src/main.js            router + boot
+src/ui/                shell, pages, state, dom helpers
+src/three/hero.js      home hero scene
+src/labs/gypsum/       Lab 1: scene, procedure, levels, pure model + tests
+src/atlas/ src/traps/ src/graphs/
+src/data/              sets, materials (one file per Set), traps, graphs, labs
+src/styles/            tokens.css + component CSS
+docs/                  source notes, screenshots, media
 ```
-`app.js` and `app.css` at the root are build outputs that are committed, as in Taar. `public/` is not committed. Screenshots are in `docs/screenshots/`.
 
-## Adding Atlas data
-Add a topic object to the Set's module in `src/data/materials/`: `id`, `set`, `title`, `nickname`, `summary`, `tip: {en, hi}` (Hinglish in Latin script), `keyFacts` built with `fact(label, value, unit, source, underReview)`, `traps` built with `trap(text, why)`, optional `causeFix` rows, and `relatedLab`. Every fact needs a `source` and `reviewed:false`. Anything uncertain goes into [REVIEW.md](REVIEW.md). Then run `npm run build`.
+**Atlas topic:** add an object to the Set's file in `src/data/materials/` with `id`, `set`, `title`, `nickname`, `summary`, `tip: {en, hi}`, `keyFacts` (via `fact()`), `traps` (via `trap()`), optional `causeFix` and `relatedLab`. Every fact needs a `source` and `reviewed:false`; anything uncertain goes into REVIEW.md.
 
-An educational aid, not a clinical reference. Values follow commonly taught textbook figures; follow your department and your teachers.
+**Contributing (humans and AI agents):** follow [AGENTS.md](AGENTS.md). Work on a branch, open a PR, never commit to `main`.
+</details>
 
-Made by Dr. Swapnil Agrawal, Udaipur.
+---
+
+<p align="center"><b>Made by Dr. Swapnil Agrawal</b>, Udaipur<br>
+<sub>An educational aid, not a clinical reference. Values follow commonly taught textbook figures; follow your department and your teachers.</sub></p>
