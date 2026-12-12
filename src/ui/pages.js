@@ -39,7 +39,7 @@ export function renderHome(el) {
           h('a', { class: 'btn', href: '#/labs' }, 'Enter the lab'),
           h('a', { class: 'btn ghost', href: '#/atlas' }, 'Open the Atlas')))),
     h('section', { class: 'big3' },
-      feat('#/labs', 'labs', '#3f6e78', 'Labs', 'Mix, cast and cure with the variables in your hands.', true),
+      feat('#/labs', 'labs', '#3f6e78', 'Labs', 'Mix, cast and cure with the variables in your hands.'),
       feat('#/traps', 'traps', '#c0504d', 'Traps', 'MDS-style bouncers with instant explanations.'),
       feat('#/atlas', 'atlas', '#3b5ba5', 'Atlas', 'Ten Sets of facts, mnemonics and traps from the cheat codes.')),
     h('section', null,
