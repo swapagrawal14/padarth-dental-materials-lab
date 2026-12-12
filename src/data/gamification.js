@@ -14,7 +14,7 @@ export const LEVELS = [
   { xp: 2400, en: 'Materials Guru', hi: 'Materials Guru' },
 ];
 
-// id, name, text, and an icon path drawn on a 24px grid. `check` conditions live in src/ui/achieve.js.
+// id, name, text, and an icon path drawn on a 24px grid. `check` conditions live in src/ui/gamify.js.
 export const ACHIEVEMENTS = [
   { id: 'first-answer', icon: 'M5 12l5 5L19 7', en: ['First steps', 'Answer a Trap correctly.'], hi: ['Pehla kadam', 'Ek Trap sahi karo.'] },
   { id: 'perfect-die', icon: 'M12 3l2.5 5.5 6 .7-4.4 4.1 1.2 5.9L12 16.3 6.7 19.2l1.2-5.9L3.5 9.2l6-.7z', en: ['First perfect die', 'Get 3 stars on any gypsum level.'], hi: ['Pehla perfect die', 'Kisi bhi gypsum level par 3 star lo.'] },

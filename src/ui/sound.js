@@ -6,6 +6,7 @@ let on = false;
 try { on = localStorage.getItem(KEY) === '1'; } catch { /* storage blocked: stay off */ }
 
 let ctx = null;
+const active = new Set();    // live loop handles, so they can be stopped together
 const buffers = new Map();   // name -> AudioBuffer | Promise | null (failed)
 
 export const soundOn = () => on;
@@ -14,7 +15,7 @@ export function setSound(v) {
   on = !!v;
   try { localStorage.setItem(KEY, on ? '1' : '0'); } catch { /* ignore */ }
   document.dispatchEvent(new CustomEvent('padarth-sound', { detail: on }));
-  if (on) { audio(); haptic(15); }
+  if (on) { audio(); haptic(15); } else stopAllLoops();
 }
 
 function audio() {
@@ -75,12 +76,18 @@ export function loop(name, { volume = 0.5 } = {}) {
     src.connect(gain).connect(c.destination);
     src.start();
   })();
-  return {
+  const handle = {
     stop() {
       stopped = true;
+      active.delete(handle);
       if (!src) return;
       try { gain.gain.setTargetAtTime(0, ctx.currentTime, 0.05); src.stop(ctx.currentTime + 0.3); } catch { /* already stopped */ }
       src = null;
     },
   };
+  active.add(handle);
+  return handle;
 }
+
+// Stops every running loop. Called when the lab is left and when sound is turned off.
+export function stopAllLoops() { for (const h of [...active]) h.stop(); }

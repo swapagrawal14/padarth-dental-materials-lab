@@ -5,7 +5,7 @@ import { reviewBadge } from '../atlas/parts.js';
 import { recordAnswer } from '../ui/gamify.js';
 
 // One question at a time. State lives here so a Hinglish toggle re-renders without losing the answer.
-export function runQuiz(el, { questions, onDone, onExit }) {
+export function runQuiz(el, { questions, onDone, onExit, practice = false }) {
   const results = [];
   let i = 0;
   let chosen = null;
@@ -19,7 +19,7 @@ export function runQuiz(el, { questions, onDone, onExit }) {
     if (chosen !== null) return;
     chosen = k;
     const correct = k === questions[i].answer;
-    results.push({ q: questions[i], correct, xp: recordAnswer(questions[i], correct).gained });
+    results.push({ q: questions[i], correct, xp: recordAnswer(questions[i], correct, { practice }).gained });
     draw(false);
   };
 

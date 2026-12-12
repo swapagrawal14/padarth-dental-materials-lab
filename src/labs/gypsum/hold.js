@@ -20,7 +20,7 @@ export async function holdPour(S, held, { lvl0, lipX, lipY, stream, bowlZ }) {
         p.cwater.scale.y = lvl0 * left;
         stream(lipX(tilt), lipY(tilt), 0.3, bowlZ);
         S.paste.kick(0, 0, 0.9);
-        if (!snd) snd = loop('pour', { volume: 0.5 });
+        if (!snd && S.alive()) snd = loop('pour', { volume: 0.5 });
       } else {
         p.flow.hide();
         if (snd) { snd.stop(); snd = null; }

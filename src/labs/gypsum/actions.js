@@ -124,7 +124,7 @@ export async function mix(S, inputs, result) {
     const from = p.spatula.position.clone();
     await S.tween(0.5, (t) => { p.spatula.position.set(lerp(from.x, BOWL.x, t), lerp(from.y, 0.62, t), lerp(from.z, BOWL.z, t)); p.spatula.rotation.set(0.2 * t, 0, lerp(-1.1, -0.35, t)); S.draw(); });
   }
-  const scrape = loop(vac ? 'hum' : 'scrape', { volume: 0.45 });
+  const scrape = S.alive() ? loop(vac ? 'hum' : 'scrape', { volume: 0.45 }) : { stop() {} };
   await S.tween(secs, (t) => {
     const ang = t * Math.PI * 2 * (3 + secs);
     if (vac) { p.bowl.position.x = BOWL.x + Math.sin(ang * 3) * 0.02; p.bowl.rotation.z = Math.sin(ang * 2) * 0.015; }
@@ -174,7 +174,7 @@ export async function pourTray(S, inputs, result) {
   }, (x) => x);
   p.flow.hide();
   placeBubbles(p, startN);
-  const hum = inputs.vibration ? loop('hum', { volume: 0.5 }) : null;
+  const hum = inputs.vibration && S.alive() ? loop('hum', { volume: 0.5 }) : null;
   if (hum) haptic([30, 30, 30, 30, 30]);
   let shown = startN;
   // Vibrate (or not), then return the bowl.
