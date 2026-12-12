@@ -13,6 +13,12 @@ export function mountHero(stage) {
     return () => {};
   };
 
+  // Probe first so three.js does not log console errors when WebGL is off.
+  try {
+    const probe = document.createElement('canvas');
+    if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return fallback();
+  } catch { return fallback(); }
+
   let renderer;
   try {
     const canvas = document.createElement('canvas');
