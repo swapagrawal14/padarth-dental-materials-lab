@@ -1,6 +1,8 @@
 # REVIEW.md — values awaiting Dr. Swapnil's review
 
 ## Needs review
+- Graphs (`src/data/graphs.js`, every entry `reviewed:false`): all curves are teaching shapes in normalised units, not measured data. This covers the stress-strain control points for ceramic, Co-Cr, gold alloy, amalgam, composite and acrylic (slopes, proportional limit, elastic limit, yield, UTS and fracture positions), the viscosity curves (Newtonian 50 flat; pseudoplastic 92, 52, 32, 22, 16; dilatant 14, 20, 32, 52, 85 at shear rates 0 to 1), and the gypsum strength and expansion indices over W/P 0.20 to 0.55. Only the trends and the markers W/P 0.45 (Type II plaster) and 0.22 (Type IV die stone) come from the notes. Confirm the "more W/P, more setting expansion" direction against Phillips 13e, since many texts say higher W/P lowers setting expansion within one gypsum type.
+- Graphs CTE values (x10^-6 per C): tooth 11, amalgam 25, composite 35, gold 14, porcelain 12, acrylic 80 are approximate and not in the notes; needs review. Inlay wax about 350 is from the notes (also listed above).
 - Co-Cr overheated: "elongation increases, yield strength decreases" (source notes). Many texts say overheating/excess carbon makes it brittle (elongation decreases). Confirm.
 - Universal adhesives: "most common monomer Bis-GMA" (source notes). HEMA and 10-MDP are also very common in universal adhesives. Confirm wording.
 - Heat-cure acrylic P:L "3:1": by volume (~2.5:1 by weight). Confirm which the app shows.
