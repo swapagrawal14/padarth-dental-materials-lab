@@ -33,11 +33,32 @@ Flip the **Hinglish tips** switch anywhere and every mnemonic speaks your langua
 ## 🧪 Lab 1: Mishran (Gypsum)
 
 <p align="center">
-  <img src="docs/screenshots/lab-gypsum-l1-moment-1280x800.png" alt="Gypsum lab bench" width="49%">
-  <img src="docs/screenshots/lab-gypsum-l2-result-1280x800.png" alt="Gypsum lab result card" width="49%">
+  <img src="docs/media/lab-demo.gif" alt="Stirring the mix and pouring it into the impression tray" width="46%">
+  <img src="docs/screenshots/lab-pour-412x915.png" alt="Pouring the mix into the tray on a phone" width="22%">
+  <img src="docs/screenshots/lab-result-confetti-412x915.png" alt="Result card with three stars and confetti" width="22%">
 </p>
 
-Pick the product (Type II, III or IV), set the W/P ratio, water temperature, additive (K2SO4, slurry, borax, saliva...), mixing and vibration. Measure, mix, vibrate, pour, watch the time-lapse, then read the result card: strength, setting expansion, porosity, surface, stars and the reason behind it.
+Pick the product (Type II, III or IV), set the W/P ratio, water temperature, additive (K2SO4, slurry, borax, saliva...), mixing and vibration. Then do it by hand: pour the water (hold the cylinder), add the powder, stir the paste, vibrate and pour into the tray, watch the time-lapse, and read the result card: strength, setting expansion, porosity, surface, stars and the reason behind it. Levels, XP, streaks and achievements keep score.
+
+<p align="center">
+  <img src="docs/screenshots/lab-water-1280x800.png" alt="Pouring water into the bowl" width="49%">
+  <img src="docs/screenshots/lab-powder-1280x800.png" alt="Powder step" width="49%">
+  <img src="docs/screenshots/lab-mix-1280x800.png" alt="Mixing" width="49%">
+  <img src="docs/screenshots/lab-pour-1280x800.png" alt="Pouring into the tray" width="49%">
+  <img src="docs/screenshots/lab-set-1280x800.png" alt="Setting time-lapse" width="49%">
+  <img src="docs/screenshots/lab-result-confetti-1280x800.png" alt="Result with confetti" width="49%">
+</p>
+
+## 🌗 Light, dark and Hinglish
+
+<p align="center">
+  <img src="docs/screenshots/home-412x915.png" alt="Home, light" width="24%">
+  <img src="docs/screenshots/home-dark-412x915.png" alt="Home, dark" width="24%">
+  <img src="docs/screenshots/traps-end-xp-412x915.png" alt="Traps score with XP" width="24%">
+  <img src="docs/screenshots/traps-hinglish-dark-412x915.png" alt="Traps with the Hinglish mnemonic, dark" width="24%">
+</p>
+
+The 3D scenes use a real-time renderer (Three.js) with soft shadows, ambient occlusion and bloom. On a slow phone it drops those effects automatically, pauses when off screen, and falls back to an illustration if WebGL is missing. Textures, the environment map and sounds are CC0 or generated: see [CREDITS.md](CREDITS.md).
 
 ## 📸 More screens
 
@@ -67,7 +88,7 @@ npm test        # node tests for the gypsum lab model and levels
 npm run dev     # local server
 ```
 
-Only `three` and `esbuild`. Fonts are self-hosted and the app makes no network requests at runtime.
+Only `three` and `esbuild`. Fonts are self-hosted and the app makes no network requests at runtime. First load is about 0.7 MB; the 3D lab code, textures and environment map (about 0.6 MB more) load only when a lab opens. `node scripts/make-gif.mjs` builds the demo GIF from PNG frames.
 
 <details>
 <summary><b>Project layout and adding content</b></summary>
@@ -81,7 +102,9 @@ src/labs/gypsum/       Lab 1: scene, procedure, levels, pure model + tests
 src/atlas/ src/traps/ src/graphs/
 src/data/              sets, materials (one file per Set), traps, graphs, labs
 src/styles/            tokens.css + component CSS
-docs/                  source notes, screenshots, media
+docs/                  source notes, screenshots, media (lab-demo.gif)
+scripts/               icon, sound, HDR and GIF generators
+CREDITS.md             every third-party asset and its licence
 ```
 
 **Atlas topic:** add an object to the Set's file in `src/data/materials/` with `id`, `set`, `title`, `nickname`, `summary`, `tip: {en, hi}`, `keyFacts` (via `fact()`), `traps` (via `trap()`), optional `causeFix` and `relatedLab`. Every fact needs a `source` and `reviewed:false`; anything uncertain goes into REVIEW.md.
@@ -92,4 +115,5 @@ docs/                  source notes, screenshots, media
 ---
 
 <p align="center"><b>Made by Dr. Swapnil Agrawal</b>, Udaipur<br>
+<sub>Assets and credits: <a href="CREDITS.md">CREDITS.md</a></sub><br>
 <sub>An educational aid, not a clinical reference. Values follow commonly taught textbook figures; follow your department and your teachers.</sub></p>
