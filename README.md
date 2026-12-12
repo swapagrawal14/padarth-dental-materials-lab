@@ -10,7 +10,8 @@ Status: v0.1 part 1 (shell, design system, Atlas). See [SPEC.md](SPEC.md) for th
 - Home with a Three.js rubber mixing bowl hero (pauses off screen, static image if WebGL is unavailable), three cards and the 10 Sets.
 - Atlas: 27 topics across 10 Sets with search, Set filter chips, key facts, mnemonics (English or Hinglish), TRAP / BOUNCER boxes, and cause → fix tables for casting defects and denture porosities. Items awaiting review show an "Under review" badge.
 - Traps (`#/traps`): 87 PYQ-style questions (written from the cheat codes, not copied from papers) with four modes: Quick 10, Set-wise, Wrong-only retry and Bouncers only. Instant feedback, explanation, mnemonic (Hinglish aware), a link back to the Atlas, and an end screen with score, per-Set bar and a wrong list with Retry. Only the best score per mode and the wrong question ids are saved in localStorage (`padarth.traps`). Every Atlas topic ends with a "Test yourself" button that opens Set-wise for its Set (`#/traps?mode=set&set=N`). Questions live in `src/data/traps.js` (parts in `src/data/traps/`), all `reviewed:false`.
-- Labs and Graphs are "Coming soon" pages.
+- Graphs (`#/graphs`): four canvas graphs, sharp on high-DPI screens. Stress-strain explorer (six materials, tap a point to label proportional limit, elastic limit, yield strength, UTS and fracture; shade resilience "gadda" and toughness "wrestler"), viscosity vs shear rate with a "shake the ketchup" slider, the gypsum Ulta Rule W/P slider (0.20 to 0.55, Type II plaster 0.45, Type IV die stone 0.22) and a CTE bar chart. Each has a "What to remember" box with a Hinglish tip. All curves are teaching shapes, not measured data. Numbers live in `src/data/graphs.js` with `reviewed:false`.
+- Labs is a "Coming soon" page.
 
 ## Run it
 ```

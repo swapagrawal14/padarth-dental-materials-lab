@@ -2,6 +2,7 @@ import { initShell, setActiveNav } from './ui/shell.js';
 import { renderHome, renderComingSoon, renderNotFound } from './ui/pages.js';
 import { renderAtlas } from './atlas/index.js';
 import { renderTraps } from './traps/index.js';
+import { renderGraphs } from './graphs/index.js';
 
 const main = document.getElementById('main');
 let cleanup = null;
@@ -17,7 +18,6 @@ function parse() {
 
 const SOON = {
   labs: ['Labs', 'Gypsum, casting and more are coming. You will mix, cast and cure, then see why.'],
-  graphs: ['Graphs', 'Interactive stress-strain and gypsum graphs are coming soon.'],
 };
 
 function route() {
@@ -31,6 +31,7 @@ function route() {
   if (!section && !id) cleanup = renderHome(main);
   else if (section === 'atlas' && parts.length <= 2) cleanup = renderAtlas(main, { id, query });
   else if (section === 'traps' && parts.length === 1) cleanup = renderTraps(main, { query });
+  else if (section === 'graphs' && parts.length === 1) cleanup = renderGraphs(main);
   else if (SOON[section] && parts.length === 1) renderComingSoon(main, ...SOON[section]);
   else renderNotFound(main);
 }
