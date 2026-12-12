@@ -1,6 +1,6 @@
 import { h } from './dom.js';
 import { SETS } from '../data/sets.js';
-import { mountHero } from '../three/hero.js';
+import { lazyRoute } from './lazy.js';
 
 const ICONS = {
   labs: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',
@@ -49,5 +49,6 @@ export function renderHome(el) {
       h('div', { class: 'sets' }, SETS.map((s) =>
         h('a', { class: 'card set-tile', href: `#/atlas?set=${s.n}`, style: `--c:${s.color}` },
           h('span', { class: 'num' }, `SET ${s.n}`), h('h3', null, s.name), h('p', null, s.blurb))))));
-  return mountHero(stage);
+  // Three.js loads after first paint; the static SVG shows until the canvas is ready.
+  return lazyRoute(stage, () => import('../three/hero.js').then((m) => m.mountHero(stage)));
 }
