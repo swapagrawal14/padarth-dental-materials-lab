@@ -2,6 +2,7 @@ import { h } from '../../ui/dom.js';
 import { hinglish } from '../../ui/state.js';
 import { RULES } from '../../data/labs/gypsum.js';
 import { BOSS_LABELS } from './levels.js';
+import { countUp } from '../../ui/ring.js';
 
 const SURFACE = {
   smooth: ['Smooth and sharp', 'good'], rough: ['Rough with bubbles', 'bad'], chalky: ['Soft and chalky', 'bad'], unset: ['Never set, still a slurry', 'bad'],
@@ -23,7 +24,9 @@ export const stars = (n) => h('span', { class: 'stars', role: 'img', 'aria-label
 function bar(label, value, { goodHigh, limit }) {
   const fill = h('span', { class: 'fill', style: 'width:0%' });
   const good = goodHigh ? value >= limit : value <= limit;
-  const el = h('div', { class: 'bar' }, h('div', { class: 'bar-top' }, h('span', null, label), h('strong', { class: 'mono' }, String(value))),
+  const num = h('strong', { class: 'mono' }, String(value));
+  countUp(num, value, { ms: 900 });
+  const el = h('div', { class: 'bar' }, h('div', { class: 'bar-top' }, h('span', null, label), num),
     h('div', { class: `track ${good ? 'good' : 'bad'}`, role: 'img', 'aria-label': `${label} ${value} out of 100, ${goodHigh ? 'higher' : 'lower'} is better` },
       fill, h('span', { class: 'limit', style: `left:${limit}%`, title: goodHigh ? 'Needed' : 'Maximum' })));
   requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = `${value}%`; }));
@@ -81,7 +84,7 @@ export function renderResult(o) {
   const el = h('section', { class: 'result card', 'aria-live': 'polite', tabindex: '-1' },
     head, o.lead ? h('p', { class: 'lead' }, o.lead) : null, mistakes, cols,
     flags.length ? h('ul', { class: 'notes' }, flags.map((f) => h('li', null, NOTES[f]))) : null,
-    final && o.best != null ? h('p', { class: 'small muted' }, `Best on this level: ${o.best} of 3 stars. Saved on this device.`) : null,
+    final && o.best != null ? h('p', { class: 'small muted' }, `Best on this level: ${o.best} of 3 stars. Saved on this device.`, o.xp ? h('span', { class: 'xp-pop' }, `+${o.xp} XP`) : null) : null,
     why, btns);
   return { el, destroy: () => document.removeEventListener('hinglish', syncTip) };
 }
