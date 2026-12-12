@@ -4,6 +4,7 @@ import { easeOut, lerp } from './anim.js';
 import { mixState } from './model.js';
 import { placeBubbles } from './bubbles.js';
 import { play, loop, haptic } from '../../ui/sound.js';
+import { holdPour } from './hold.js';
 
 const BOWL = { x: -0.95, z: 0.35 };
 const WATER_ML_MAX = 60;
@@ -43,7 +44,7 @@ function streamBetween(p, x, y0, y1, z, kind = 'water', dx = 0) {
   p.flow.set({ x, y: y0, z }, { x: x + dx, y: y1, z }, kind, performance.now() / 1000);
 }
 
-export async function pourWater(S, inputs) {
+export async function pourWater(S, inputs, held = null) {
   const p = S.p, cyl = p.cyl;
   const home = p.cylHome.clone();
   const atBowl = { x: BOWL.x + 0.85, y: 1.55, z: BOWL.z };
@@ -59,17 +60,21 @@ export async function pourWater(S, inputs) {
   });
   const lipX = (rot) => cyl.position.x - 0.9 * Math.sin(rot);
   const lipY = (rot) => cyl.position.y + 0.9 * Math.cos(rot);
-  await S.tween(1.7, (t) => {
-    const tilt = easeOut(Math.min(1, t * 1.6)) * 1.3;
-    cyl.rotation.z = tilt;
-    if (t > 0.25 && !pouring) { pouring = true; play('pour', { volume: 0.6 }); haptic([15, 30, 15]); }
-    const left = Math.max(0, 1 - Math.max(0, (t - 0.25) / 0.75));
-    p.cwater.scale.y = lvl0 * left;
-    streamBetween(p, lipX(tilt), lipY(tilt), 0.3, BOWL.z);
-    if (t >= 0.25 && t < 1) S.paste.kick(0, 0, 0.9);
-    if (t < 0.25 || t >= 1) p.flow.hide();
-    S.paint({ vol: 0.5 * (1 - left), cons: 0, gloss: 1, tint: 0 });
-  }, (x) => x);
+  // Tap: the whole cylinder pours by itself. Hold the cylinder: it pours while the pointer is down and pauses when released.
+  if (held && held.down) await holdPour(S, held, { lvl0, lipX, lipY, bowlZ: BOWL.z, stream: (x, y0, y1, z) => streamBetween(p, x, y0, y1, z) });
+  else {
+    await S.tween(1.7, (t) => {
+      const tilt = easeOut(Math.min(1, t * 1.6)) * 1.3;
+      cyl.rotation.z = tilt;
+      if (t > 0.25 && !pouring) { pouring = true; play('pour', { volume: 0.6 }); haptic([15, 30, 15]); }
+      const left = Math.max(0, 1 - Math.max(0, (t - 0.25) / 0.75));
+      p.cwater.scale.y = lvl0 * left;
+      streamBetween(p, lipX(tilt), lipY(tilt), 0.3, BOWL.z);
+      if (t >= 0.25 && t < 1) S.paste.kick(0, 0, 0.9);
+      if (t < 0.25 || t >= 1) p.flow.hide();
+      S.paint({ vol: 0.5 * (1 - left), cons: 0, gloss: 1, tint: 0 });
+    }, (x) => x);
+  }
   p.flow.hide();
   await S.tween(0.6, (t) => {
     cyl.rotation.z = 1.3 * (1 - t);

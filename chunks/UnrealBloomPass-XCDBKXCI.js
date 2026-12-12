@@ -1,4 +1,4 @@
-import{a as C}from"./chunk-55UWZ4EJ.js";import{a as w,b as U}from"./chunk-4PXVSK35.js";import{F as c,S as u,V as d,X as h,ca as m,ea as S,h as M,la as x,ma as f}from"./chunk-6ZR3LKOA.js";var y={name:"LuminosityHighPassShader",shaderID:"luminosityHighPass",uniforms:{tDiffuse:{value:null},luminosityThreshold:{value:1},smoothWidth:{value:1},defaultColor:{value:new m(0)},defaultOpacity:{value:0}},vertexShader:`
+import{a as C}from"./chunk-55UWZ4EJ.js";import{a as w,b as U}from"./chunk-VDF55LSB.js";import{F as c,S as u,V as d,X as h,ca as m,ea as S,h as M,la as x,ma as f}from"./chunk-HHBD2VOD.js";var y={name:"LuminosityHighPassShader",shaderID:"luminosityHighPass",uniforms:{tDiffuse:{value:null},luminosityThreshold:{value:1},smoothWidth:{value:1},defaultColor:{value:new m(0)},defaultOpacity:{value:0}},vertexShader:`
 
 		varying vec2 vUv;
 

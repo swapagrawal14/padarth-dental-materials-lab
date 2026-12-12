@@ -19,6 +19,7 @@ export function createInteract(stage, S, hooks) {
     return d;
   };
   const bowlHit = mk('hit-bowl', 'hit-bowl'), cylHit = mk('hit-cyl', 'hit-cyl');
+  const held = { down: false };
   let active = false, phase = 0, ang = 0, lx = 0, ly = 0, ox = 0, oz = 0, scrape = null, tick = 0, back = false;
 
   const place = (el, obj, r, dx = 0, dy = 0) => {
@@ -66,7 +67,14 @@ export function createInteract(stage, S, hooks) {
     if (tick > 60) { tick = 0; haptic(8); }
   });
   for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) bowlHit.addEventListener(ev, stop);
-  cylHit.addEventListener('pointerdown', (e) => { if (hooks.canPour()) { e.preventDefault(); hooks.onPour(); } });
+  // Tap pours it all. Holding keeps the stream running and releasing pauses it (see hold.js).
+  cylHit.addEventListener('pointerdown', (e) => {
+    held.down = true;
+    try { cylHit.setPointerCapture(e.pointerId); } catch { /* synthetic pointer */ }
+    if (hooks.canPour()) { e.preventDefault(); hooks.onPour(held); }
+  });
+  const release = () => { held.down = false; };
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) cylHit.addEventListener(ev, release);
 
   return {
     get stirring() { return active; },

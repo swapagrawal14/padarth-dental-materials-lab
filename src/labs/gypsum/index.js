@@ -6,6 +6,8 @@ import { buildLevel, gradeStage, evaluate, idealFor, LEVEL_COUNT } from './level
 import { createScene } from './scene.js';
 import { createPanel } from './panel.js';
 import { renderResult, starIcon } from './result.js';
+import { recordLab } from '../../ui/gamify.js';
+import { confetti } from '../../ui/confetti.js';
 import { getStars, saveStars, saveL1, loadL1 } from './progress.js';
 import * as act from './actions.js';
 import { createInteract } from './interact.js';
@@ -37,7 +39,7 @@ export function renderLab(el, { level, query = {} }) {
   const interact = createInteract(stage, S, {
     canStir: () => alive && !busy && step >= 1 && step <= 3 && S.p.liquid.visible,
     canPour: () => alive && !busy && step === 0,
-    onPour: () => advance(),
+    onPour: (held) => advance(held),
   });
   S.ok && S.onFrame((dt, t) => interact.update(dt, t));
   const panel = createPanel(onChange);
@@ -104,11 +106,11 @@ export function renderLab(el, { level, query = {} }) {
     drawGoal(); sync();
   }
 
-  async function advance() {
+  async function advance(held) {
     if (busy || step > 4) return;
     busy = true; sync();
     const i = step;
-    if (i === 0) await act.pourWater(S, inputs);
+    if (i === 0) await act.pourWater(S, inputs, held && held.down !== undefined ? held : null);
     else if (i === 1) await act.addPowder(S);
     else if (i === 2) { result = simulate(inputs); await act.mix(S, inputs, result); }
     else if (i === 3) { result = simulate(inputs); await act.pourTray(S, inputs, result); }
@@ -154,7 +156,9 @@ export function renderLab(el, { level, query = {} }) {
       const outcome = evaluate(lv, runs);
       o.outcome = outcome;
       o.verdict = outcome.pass ? (outcome.stars === 3 ? 'Perfect' : 'Passed') : lv.n === 5 ? 'Mistakes left' : 'Not yet';
-      o.best = outcome.pass ? saveStars(lv.n, outcome.stars) : (getStars()[lv.n] || 0);
+      const prev = getStars()[lv.n] || 0;
+      o.best = outcome.pass ? saveStars(lv.n, outcome.stars) : prev;
+      o.xp = recordLab(lv.n, outcome.stars, outcome.pass, prev).gained;
       o.nextHref = lv.n < LEVEL_COUNT ? `#/lab/gypsum/${lv.n + 1}` : null;
       if (lv.n === 1) saveL1(runs[0].result.inputs);
       if (lv.n === 2) {
@@ -168,6 +172,7 @@ export function renderLab(el, { level, query = {} }) {
     const good = o.outcome ? o.outcome.pass : run.grade.pass;
     sfx(good ? 'chime' : 'buzz', { volume: 0.6 }); haptic(good ? [30, 50, 30] : [80]);
     resultView = renderResult(o);
+    if (o.outcome && o.outcome.pass && o.outcome.stars === 3) confetti();
     slot.replaceChildren(resultView.el);
     goal.hidden = true;
     resultView.el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
