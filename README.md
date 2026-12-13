@@ -37,6 +37,7 @@
 | 📖 | **Atlas** | 27 topics across all 10 Sets, each with its own 3D cover art: key facts, nicknames like *Ghamandi Kid* and *Ketchup Logic*, Hinglish mnemonics, TRAP boxes and cause → fix tables. |
 | 🎯 | **Traps** | 87 PYQ-style bouncers with a real "why" for every answer. Modes: Quick 10, **Mock test** (25 questions, 15 minute clock), Set-wise, Wrong-only retry and Bouncers only. |
 | 🕵️ | **Lab Disaster** | A detective game. A failed case comes back from the lab (rounded margins, a pitted model, a filling that pushed up). Open clues, catch the culprit, pick the fix. 12 cases, 5 per run, 3 lives, ranks up to *Lab ka Sherlock*. |
+| ⚡ | **Swipe Blitz** | 60 seconds of true or false. Swipe right for true, left for false; three in a row raises the multiplier up to x4. Misses are shown with the right answer at the end. |
 | 🃏 | **Flashcards** | 82 cards built from the Atlas key facts. Tap to flip, then *Yaad tha* or *Bhool gayi*. Forgotten cards come back in the same session; known ones come back after 1, 2, 4, 8 and 16 days. |
 | 📈 | **Graphs** | Curves draw themselves as you scroll. Pick a material on the stress-strain explorer (resilience *gadda*, toughness *wrestler*), shake the ketchup on viscosity, **drag on the graph** to change gypsum W/P, compare CTE. |
 | 🔥 | **Aaj ka Revision** | One topic a day on the home screen, with its mnemonic and a one-tap test. |
