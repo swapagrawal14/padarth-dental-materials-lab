@@ -15,7 +15,7 @@ await esbuild.build(css);
 // 2) copy the static site into public/ (Vercel's output directory). media/ holds models, textures, sounds, icons, env.
 rmSync('public', { recursive: true, force: true });
 mkdirSync('public');
-for (const f of ['index.html', 'app.js', 'app.css', 'chunks', 'fonts', 'media']) cpSync(f, `public/${f}`, { recursive: true });
+for (const f of ['index.html', 'manifest.webmanifest', 'app.js', 'app.css', 'chunks', 'fonts', 'media']) cpSync(f, `public/${f}`, { recursive: true });
 console.log('built app.js + chunks/ + app.css -> public/');
 
 // 3) dev server: node build.mjs --serve  (serves the repo root, rebuild with npm run build)

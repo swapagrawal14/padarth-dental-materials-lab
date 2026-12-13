@@ -11,8 +11,7 @@ export const isDark = () => document.documentElement.dataset.theme === 'dark';
 function apply() {
   const dark = mode === 'dark' || (mode === 'auto' && mq.matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = dark ? '#0b1417' : '#0f5c61';
+  document.querySelectorAll('meta[name=theme-color]').forEach((m) => { m.content = dark ? '#071426' : '#e9f7fd'; m.removeAttribute('media'); });
   document.dispatchEvent(new CustomEvent('padarth-theme', { detail: dark ? 'dark' : 'light' }));
 }
 

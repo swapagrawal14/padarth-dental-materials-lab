@@ -1,5 +1,5 @@
 // Canvas confetti burst. Does nothing under prefers-reduced-motion.
-const COLORS = ['#e07a5f', '#0f5c61', '#f2cc8f', '#3b5ba5', '#5b4a8a', '#81b29a'];
+const COLORS = ['#22c3ee', '#2f6bff', '#7be0ff', '#f5b93a', '#ff6b8b', '#38d39f'];
 
 export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 

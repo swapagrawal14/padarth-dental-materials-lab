@@ -1,0 +1,12 @@
+{
+  "name": "Padarth — Dental Materials Lab",
+  "short_name": "Padarth",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#e9f7fd",
+  "theme_color": "#e9f7fd",
+  "icons": [
+    { "src": "media/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "media/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
