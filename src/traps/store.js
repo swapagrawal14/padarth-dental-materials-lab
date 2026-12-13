@@ -2,7 +2,7 @@
 import { TRAPS } from '../data/traps.js';
 
 const KEY = 'padarth.traps';
-export const MODES = ['quick', 'set', 'wrong', 'bouncer'];
+export const MODES = ['quick', 'set', 'wrong', 'bouncer', 'mock'];
 
 const KNOWN = new Set(TRAPS.map((q) => q.id)); // stored ids that no longer exist are dropped
 const empty = () => ({ best: { set: {} }, wrong: [] });
@@ -32,11 +32,12 @@ function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {
 export function record(mode, results, set) {
   const d = load();
   const score = results.filter((r) => r.correct).length;
+  const total = mode === 'mock' ? Math.max(25, results.length) : results.length; // unanswered mock questions count as wrong
   if (MODES.includes(mode) && results.length && (mode !== 'set' || Number.isInteger(set))) {
     const slot = mode === 'set' ? d.best.set : d.best;
     const key = mode === 'set' ? String(set) : mode;
     const b = slot[key];
-    if (!b || score / results.length > b.score / b.total || (score / results.length === b.score / b.total && results.length > b.total)) slot[key] = { score, total: results.length };
+    if (!b || score / total > b.score / b.total || (score / total === b.score / b.total && total > b.total)) slot[key] = { score, total };
   }
   const wrong = new Set(d.wrong);
   for (const r of results) (r.correct ? wrong.delete(r.q.id) : wrong.add(r.q.id));

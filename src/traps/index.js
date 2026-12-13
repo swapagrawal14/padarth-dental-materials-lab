@@ -11,7 +11,7 @@ import { hinglish } from '../ui/state.js';
 import { TEASERS } from '../data/gamification.js';
 import { recordRound } from '../ui/gamify.js';
 
-const LABELS = { quick: 'Quick 10', set: 'Set-wise', wrong: 'Wrong-only retry', bouncer: 'Bouncers only', retry: 'Retry' };
+const LABELS = { quick: 'Quick 10', set: 'Set-wise', wrong: 'Wrong-only retry', bouncer: 'Bouncers only', retry: 'Retry', mock: 'Mock test' };
 
 export function renderTraps(el, { query = {} } = {}) {
   let stop = null;
@@ -32,6 +32,7 @@ export function renderTraps(el, { query = {} } = {}) {
       h('p', { class: 'lead' }, 'MDS-style bouncers with instant explanations. Questions are PYQ-style, written from the cheat codes.'),
       h('div', { class: 'modes' },
         card('quick', 'Quick 10', 'Ten random questions from all Sets.'),
+        card('mock', 'Mock test', '25 questions, 15 minutes on the clock. Exam feel.'),
         card('bouncer', 'Bouncers only', `The ${TRAPS.filter((q) => q.bouncer).length} TRAP lines from the cheat codes.`),
         card('wrong', 'Wrong-only retry', wrongCount ? `${wrongCount} question${wrongCount > 1 ? 's' : ''} to fix.` : 'Retry what you got wrong.', null, !wrongCount)),
       h('h2', null, 'Set-wise'),
@@ -54,6 +55,7 @@ export function renderTraps(el, { query = {} } = {}) {
     stop = runQuiz(el, {
       questions,
       practice: mode === 'retry',
+      timer: mode === 'mock' ? 15 * 60 : 0,
       onExit: menu,
       onDone: (results) => {
         end();
@@ -72,7 +74,7 @@ export function renderTraps(el, { query = {} } = {}) {
 
   const n = Number(query.set);
   if (query.mode === 'set' && Number.isInteger(n) && n >= 1 && n <= 10) start('set', { set: n });
-  else if (['quick', 'bouncer', 'wrong'].includes(query.mode)) start(query.mode);
+  else if (['quick', 'mock', 'bouncer', 'wrong'].includes(query.mode)) start(query.mode);
   else menu();
   return end;
 }

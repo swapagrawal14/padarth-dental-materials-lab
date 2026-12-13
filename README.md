@@ -1,20 +1,30 @@
 <p align="center">
-  <img src="docs/media/banner.png" alt="Padarth: Dental Materials Lab. Mix it. Cast it. Cure it. Break it. Then learn why." width="100%">
+  <img src="docs/screens/banner.webp" alt="Padarth: Dental Materials Lab. Mix it. Cast it. Cure it. Break it. Then learn why." width="100%">
 </p>
 
 <h3 align="center">Dental materials, learnt by doing.</h3>
-<p align="center">A free, browser-based lab for BDS students and MDS aspirants: do the procedure, change the variables, see the consequence, then remember why.</p>
+<p align="center">A free lab in your browser for BDS students and MDS aspirants. Do the procedure, change the variables, see what goes wrong, then remember why.</p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-v0.1-0f5a5e?style=flat-square">
-  <img alt="three.js" src="https://img.shields.io/badge/three.js-3D%20labs-17262a?style=flat-square">
-  <img alt="no tracking" src="https://img.shields.io/badge/runtime%20network-none-2e7d5b?style=flat-square">
-  <img alt="phone first" src="https://img.shields.io/badge/phone-first-d65c48?style=flat-square">
-  <img alt="Hinglish" src="https://img.shields.io/badge/tips-English%20%2B%20Hinglish-c9932e?style=flat-square">
+  <a href="https://padarth-dental-materials-lab.vercel.app/"><b>▶ Open the app</b></a> ·
+  <a href="https://swapagrawal14.github.io/padarth-dental-materials-lab/">Mirror on GitHub Pages</a>
 </p>
 
 <p align="center">
-  <img src="docs/media/showcase-phone.png" alt="Padarth on a phone: Home, Gypsum Lab, Traps and Graphs" width="100%">
+  <img alt="version" src="https://img.shields.io/badge/version-v0.3-1f6bff?style=flat-square">
+  <img alt="three.js" src="https://img.shields.io/badge/three.js-3D%20labs-0b1d3a?style=flat-square">
+  <img alt="no tracking" src="https://img.shields.io/badge/tracking-none-17a673?style=flat-square">
+  <img alt="phone first" src="https://img.shields.io/badge/phone-first-22c3ee?style=flat-square">
+  <img alt="Hinglish" src="https://img.shields.io/badge/tips-English%20%2B%20Hinglish-f5b93a?style=flat-square">
+  <img alt="installable" src="https://img.shields.io/badge/PWA-add%20to%20home%20screen-1f6bff?style=flat-square">
+</p>
+
+<p align="center">
+  <img src="docs/screens/home-phone.webp" alt="Home with today's revision" width="19%">
+  <img src="docs/screens/graphs-phone.webp" alt="Graphs that draw themselves" width="19%">
+  <img src="docs/screens/card_back-phone.webp" alt="A flipped flashcard" width="19%">
+  <img src="docs/screens/quiz-phone.webp" alt="Traps question with feedback" width="19%">
+  <img src="docs/screens/lab-phone.webp" alt="Gypsum lab on the 3D bench" width="19%">
 </p>
 
 ---
@@ -24,11 +34,14 @@
 | | Module | What you do |
 |---|---|---|
 | 🧪 | **Labs** | Work a real procedure on a 3D bench. Lab 1 **Mishran** (Gypsum) is live with 5 levels: Perfect die, Ulta Rule, Speed controls, Contamination and a Boss case. |
-| 📖 | **Atlas** | 27 topics across all 10 Sets: key facts, nicknames like *Ghamandi Kid* and *Ketchup Logic*, Hinglish mnemonics, TRAP boxes and cause → fix tables. |
-| 🎯 | **Traps** | 87 PYQ-style bouncers with instant feedback, a real "why" for every answer, and four modes: Quick 10, Set-wise, Wrong-only retry and Bouncers only. |
-| 📈 | **Graphs** | Play with stress-strain curves (resilience *gadda*, toughness *wrestler*), shake the ketchup on a viscosity graph, slide gypsum W/P and compare CTE. |
+| 📖 | **Atlas** | 27 topics across all 10 Sets, each with its own 3D cover art: key facts, nicknames like *Ghamandi Kid* and *Ketchup Logic*, Hinglish mnemonics, TRAP boxes and cause → fix tables. |
+| 🎯 | **Traps** | 87 PYQ-style bouncers with a real "why" for every answer. Modes: Quick 10, **Mock test** (25 questions, 15 minute clock), Set-wise, Wrong-only retry and Bouncers only. |
+| 🃏 | **Flashcards** | 82 cards built from the Atlas key facts. Tap to flip, then *Yaad tha* or *Bhool gayi*. Forgotten cards come back in the same session; known ones come back after 1, 2, 4, 8 and 16 days. |
+| 📈 | **Graphs** | Curves draw themselves as you scroll. Pick a material on the stress-strain explorer (resilience *gadda*, toughness *wrestler*), shake the ketchup on viscosity, **drag on the graph** to change gypsum W/P, compare CTE. |
+| 🔥 | **Aaj ka Revision** | One topic a day on the home screen, with its mnemonic and a one-tap test. |
+| 🏆 | **XP and streaks** | Levels, a daily streak and achievements. Everything stays on your phone (localStorage); no account, no tracking. |
 
-Flip the **Hinglish tips** switch anywhere and every mnemonic speaks your language.
+Flip the **Hinglish tips** switch anywhere and every mnemonic speaks your language. Light and dark themes follow your phone. On Android, *Add to Home screen* installs it like an app.
 
 ## 🧪 Lab 1: Mishran (Gypsum)
 
@@ -52,21 +65,21 @@ Pick the product (Type II, III or IV), set the W/P ratio, water temperature, add
 ## 🌗 Light, dark and Hinglish
 
 <p align="center">
-  <img src="docs/screenshots/home-412x915.png" alt="Home, light" width="24%">
-  <img src="docs/screenshots/home-dark-412x915.png" alt="Home, dark" width="24%">
-  <img src="docs/screenshots/traps-end-xp-412x915.png" alt="Traps score with XP" width="24%">
-  <img src="docs/screenshots/traps-hinglish-dark-412x915.png" alt="Traps with the Hinglish mnemonic, dark" width="24%">
+  <img src="docs/screens/home_dark-phone.webp" alt="Home, dark" width="24%">
+  <img src="docs/screens/quiz_dark-phone.webp" alt="Traps feedback, dark" width="24%">
+  <img src="docs/screens/mock-phone.webp" alt="Mock test with the clock" width="24%">
+  <img src="docs/screens/cards-phone.webp" alt="Flashcards with Leitner boxes" width="24%">
 </p>
 
-The 3D scenes use a real-time renderer (Three.js) with soft shadows, ambient occlusion and bloom. On a slow phone it drops those effects automatically, pauses when off screen, and falls back to an illustration if WebGL is missing. Textures, the environment map and sounds are CC0 or generated: see [CREDITS.md](CREDITS.md).
+The look is **Aqua Glass**: frosted glass cards, blue gradient buttons and a floating tab bar, built to match the 3D cover art. The 3D scenes use Three.js with soft shadows, ambient occlusion and bloom. On a slow phone it drops those effects automatically, pauses when off screen, and falls back to an illustration if WebGL is missing. Everything respects *reduce motion*.
 
-## 📸 More screens
+## 📸 On a laptop
 
 <p align="center">
-  <img src="docs/screenshots/atlas-index-1280x800.png" alt="Atlas index" width="49%">
-  <img src="docs/screenshots/atlas-detail-casting-defects-1280x800.png" alt="Casting defects cause and fix" width="49%">
-  <img src="docs/screenshots/traps-question-feedback-1280x800.png" alt="Traps feedback" width="49%">
-  <img src="docs/screenshots/graphs-stress-strain-1280x800.png" alt="Stress-strain explorer" width="49%">
+  <img src="docs/screens/home-desktop.webp" alt="Home on a laptop" width="49%">
+  <img src="docs/screens/graphs-desktop.webp" alt="Graphs on a laptop" width="49%">
+  <img src="docs/screens/atlas-desktop.webp" alt="Atlas on a laptop" width="49%">
+  <img src="docs/screens/cards-desktop.webp" alt="Flashcards on a laptop" width="49%">
 </p>
 
 ## 🗺️ Roadmap
@@ -88,7 +101,7 @@ npm test        # node tests for the gypsum lab model and levels
 npm run dev     # local server
 ```
 
-Only `three` and `esbuild`. Fonts are self-hosted and the app makes no network requests at runtime. First load is about 0.7 MB; the 3D lab code, textures and environment map (about 0.6 MB more) load only when a lab opens. `node scripts/make-gif.mjs` builds the demo GIF from PNG frames.
+Only `three` and `esbuild`. Fonts (Inter, Plus Jakarta Sans, JetBrains Mono) are self-hosted and the app makes no network requests to other sites. First load is about 0.7 MB; the 3D lab code, textures and environment map (about 0.6 MB more) load only when a lab opens. `node scripts/make-gif.mjs` builds the demo GIF from PNG frames.
 
 <details>
 <summary><b>Project layout and adding content</b></summary>
@@ -99,10 +112,11 @@ src/main.js            router + boot
 src/ui/                shell, pages, state, dom helpers
 src/three/hero.js      home hero scene
 src/labs/gypsum/       Lab 1: scene, procedure, levels, pure model + tests
-src/atlas/ src/traps/ src/graphs/
+src/atlas/ src/traps/ src/graphs/ src/cards/
 src/data/              sets, materials (one file per Set), traps, graphs, labs
-src/styles/            tokens.css + component CSS
-docs/                  source notes, screenshots, media (lab-demo.gif)
+src/styles/            tokens.css, component CSS, aqua.css (the Aqua Glass theme, loaded last)
+docs/                  source notes, screens (README images), screenshots, media (lab-demo.gif)
+media/                 brand (logo, icons), covers, topics, models, textures, sounds
 scripts/               icon, sound, HDR and GIF generators
 CREDITS.md             every third-party asset and its licence
 ```

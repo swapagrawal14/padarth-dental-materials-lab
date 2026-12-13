@@ -5,13 +5,19 @@ import { reviewBadge } from '../atlas/parts.js';
 import { recordAnswer } from '../ui/gamify.js';
 
 // One question at a time. State lives here so a Hinglish toggle re-renders without losing the answer.
-export function runQuiz(el, { questions, onDone, onExit, practice = false }) {
+export function runQuiz(el, { questions, onDone, onExit, practice = false, timer = 0 }) {
   const results = [];
+  // Mock test: a countdown; when it hits zero the round ends with what was answered.
+  let left = timer; let tick = 0; let over = false;
+  const clock = h('span', { class: 'clock', role: 'timer', 'aria-live': 'off' });
+  const paint = () => { clock.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; clock.classList.toggle('low', left <= 60); };
+  const finish = () => { if (over) return; over = true; clearInterval(tick); onDone(results); };
+  if (timer) { paint(); tick = setInterval(() => { left--; paint(); if (left <= 0) finish(); }, 1000); }
   let i = 0;
   let chosen = null;
 
   const next = () => {
-    if (i + 1 >= questions.length) return onDone(results);
+    if (i + 1 >= questions.length) return finish();
     i++; chosen = null; draw(true);
   };
 
@@ -38,6 +44,7 @@ export function runQuiz(el, { questions, onDone, onExit, practice = false }) {
     const root = h('section', { class: `trap-quiz${done ? (ok ? ' is-ok' : ' is-bad') : ''}`, style: `--c:${s.color}` },
       h('div', { class: 'quiz-top' },
         h('button', { type: 'button', class: 'btn ghost', onclick: onExit }, 'Quit'),
+        timer ? clock : null,
         h('span', { class: 'progress', role: 'status' }, `Question ${i + 1} of ${questions.length}`)),
       h('div', { class: 'bar', 'aria-hidden': 'true' }, h('i', { style: `width:${(i / questions.length) * 100}%` })),
       h('div', { class: 'q-cover', 'aria-hidden': 'true' }, h('img', { src: `media/topics/${q.atlasId}.webp`, alt: '', width: 720, height: 402, decoding: 'async' })),
@@ -67,5 +74,5 @@ export function runQuiz(el, { questions, onDone, onExit, practice = false }) {
   const onToggle = () => draw(false);
   document.addEventListener('hinglish', onToggle);
   draw(true);
-  return () => document.removeEventListener('hinglish', onToggle);
+  return () => { over = true; clearInterval(tick); document.removeEventListener('hinglish', onToggle); };
 }

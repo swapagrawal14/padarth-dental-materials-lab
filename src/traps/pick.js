@@ -20,7 +20,7 @@ export function pick(mode, { set, wrongIds = [] } = {}) {
   else if (mode === 'wrong') pool = TRAPS.filter((q) => wrongIds.includes(q.id));
   else pool = TRAPS;
   const out = shuffle(pool);
-  return (mode === 'quick' ? out.slice(0, 10) : out).map(prepare);
+  return (mode === 'quick' ? out.slice(0, 10) : mode === 'mock' ? out.slice(0, 25) : out).map(prepare);
 }
 
 export const prepareOne = prepare;

@@ -40,3 +40,8 @@ Nothing third-party outside the lists above is bundled. Poly Haven and ambientCG
 
 ## Cover and topic art (2026-12-13)
 `media/covers/*` (hero, 10 Set covers, lab covers) and `media/topics/*` (27 Atlas topic images) are AI-generated stills made for Padarth by Hark at Dr. Swapnil Agrawal's request, in a glossy 3D-CGI studio style. Illustrative only; not clinical photographs. Free to use within this project.
+
+## Logo and display font (2026-12-14)
+
+- The logo and app icons in `media/brand/` (tooth and flask) are AI-generated for Padarth, like the cover art above.
+- `fonts/jakarta.woff2` is Plus Jakarta Sans (Tokotype), SIL Open Font License 1.1, from Fontsource.
