@@ -37,3 +37,6 @@ The ten Set icons (`media/icons/`) and the hero illustration are drawn by code i
 ## What is not CC0
 
 Nothing third-party outside the lists above is bundled. Poly Haven and ambientCG publish their assets as CC0, so no per-asset author is named here for Poly Haven (the asset page lists the individual contributor). Code is under the repository licence.
+
+## Cover and topic art (2026-12-13)
+`media/covers/*` (hero, 10 Set covers, lab covers) and `media/topics/*` (27 Atlas topic images) are AI-generated stills made for Padarth by Hark at Dr. Swapnil Agrawal's request, in a glossy 3D-CGI studio style. Illustrative only; not clinical photographs. Free to use within this project.

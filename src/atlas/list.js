@@ -35,7 +35,7 @@ export function renderAtlasIndex(el, query) {
   function card(t) {
     const s = setOf(t.set);
     return h('a', { class: 'card atlas-card', href: `#/atlas/${t.id}`, style: `--c:${s.color}` },
-      h('img', { class: 'card-ico', src: `media/icons/set${s.n}.png`, alt: '', width: 40, height: 40, loading: 'lazy', decoding: 'async' }),
+      h('div', { class: 'atlas-thumb' }, h('img', { src: `media/topics/${t.id}.webp`, alt: '', width: 720, height: 402, loading: 'lazy', decoding: 'async' })),
       h('span', { class: 'num' }, `SET ${s.n} · ${s.name}`),
       h('h3', null, t.title),
       h('p', { class: 'nick' }, t.nickname),

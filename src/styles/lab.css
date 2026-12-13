@@ -131,3 +131,9 @@
 .lab [hidden] { display: none !important; }
 /* Invisible pointer areas over the bowl (stir) and measuring cylinder (pour). Extras: every action has a button too. */
 .hit { position: absolute; z-index: 2; border-radius: 50%; touch-action: none; -webkit-tap-highlight-color: transparent; }
+
+.lab-card { overflow: hidden; }
+.lab-card .lab-cover { margin: calc(-1 * var(--s3)) calc(-1 * var(--s3)) var(--s1); aspect-ratio: 16 / 9; overflow: hidden; background: #bfe6f5; }
+.lab-card .lab-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.lab-card.open:hover .lab-cover img { transform: scale(1.05); }
+.lab-card.soon .lab-cover img { filter: saturate(.85); }

@@ -39,3 +39,18 @@
   .feat h3 { font-size: 20px; }
 }
 @media (max-width: 520px) { .sets { grid-template-columns: 1fr 1fr; } .set-tile { min-height: 150px; } .set-tile h3 { padding-right: 0; margin-top: 44px; } }
+
+/* Picture hero + cover art (CGI covers in media/covers) */
+.hero.pic { background: #bfe6f5; }
+.hero.pic .hero-stage img.hero-img { object-fit: cover; object-position: 70% 50%; opacity: 1; animation: heroDrift 18s ease-in-out infinite alternate; }
+@keyframes heroDrift { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.08) translate(-1.5%, -1%); } }
+.hero.pic .hero-copy { background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 92%, transparent) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 60%, transparent 100%); }
+.set-tile { padding: 0; min-height: 0; }
+.set-tile .set-cover { aspect-ratio: 4 / 3; overflow: hidden; background: #bfe6f5; }
+.set-tile .set-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.set-tile:hover .set-cover img { transform: scale(1.06); }
+.set-tile .set-body { padding: var(--s2); display: flex; flex-direction: column; gap: 4px; }
+.set-tile h3 { padding-right: 0; }
+@media (max-width: 760px) { .hero.pic .hero-stage { height: 240px; } .hero.pic .hero-copy { background: none; } }
+@media (max-width: 520px) { .set-tile { min-height: 0; } .set-tile h3 { margin-top: 0; } }
+@media (prefers-reduced-motion: reduce) { .hero.pic .hero-stage img.hero-img { animation: none; } }

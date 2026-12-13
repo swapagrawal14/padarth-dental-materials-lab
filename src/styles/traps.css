@@ -42,3 +42,6 @@
 .wronglist li { padding: 12px; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 12px; }
 .wronglist p { margin: 0 0 6px; }
 .trap-end h1 { outline: none; }
+
+.set-btn .card-ico.cover { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; }
+.set-btn { padding-right: 84px; }

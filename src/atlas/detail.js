@@ -39,7 +39,8 @@ export function renderAtlasDetail(el, id) {
   const hi = hinglish();
   el.replaceChildren(h('article', { class: 'atlas-detail', style: `--c:${s.color}` },
     h('a', { class: 'back', href: `#/atlas?set=${s.n}` }, 'Back to Atlas · Set ' + s.n),
-    h('header', { class: 'detail-head' },
+    h('header', { class: 'detail-head pic' },
+      h('img', { class: 'detail-cover', src: `media/topics/${t.id}.webp`, alt: '', width: 720, height: 402, decoding: 'async' }),
       h('span', { class: 'num' }, `SET ${s.n} · ${s.name}`),
       h('h1', null, t.title),
       h('p', { class: 'nick' }, t.nickname)),

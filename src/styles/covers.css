@@ -1,0 +1,4 @@
+/* Cover art overrides, loaded last (after motion.css). */
+.atlas-card { padding-right: var(--s3); }
+.set-btn { padding-right: 88px; }
+.set-btn .card-ico.cover { right: 12px; top: 50%; transform: translateY(-50%); }

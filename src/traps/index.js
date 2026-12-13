@@ -37,7 +37,7 @@ export function renderTraps(el, { query = {} } = {}) {
       h('h2', null, 'Set-wise'),
       h('p', { class: 'muted small' }, 'Each Set keeps its own best score.'),
       h('div', { class: 'setpick' }, SETS.map((s) => h('button', { type: 'button', class: 'set-btn', style: `--c:${s.color}`, onclick: () => start('set', { set: s.n }) },
-        h('img', { class: 'card-ico', src: `media/icons/set${s.n}.png`, alt: '', width: 40, height: 40, loading: 'lazy', decoding: 'async' }), h('span', { class: 'num' }, `SET ${s.n}`), h('span', null, s.name), h('span', { class: 'small muted' }, `${TRAPS.filter((q) => q.set === s.n).length} questions`),
+        h('img', { class: 'card-ico cover', src: `media/covers/set${s.n}.webp`, alt: '', width: 64, height: 64, loading: 'lazy', decoding: 'async' }), h('span', { class: 'num' }, `SET ${s.n}`), h('span', null, s.name), h('span', { class: 'small muted' }, `${TRAPS.filter((q) => q.set === s.n).length} questions`),
         h('span', { class: 'small muted best' }, d.best.set[s.n] ? `Best ${d.best.set[s.n].score}/${d.best.set[s.n].total}` : 'No score yet'))))));
   }
 

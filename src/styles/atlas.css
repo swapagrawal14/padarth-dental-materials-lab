@@ -53,3 +53,13 @@ table.facts { width: 100%; border-collapse: collapse; font-size: 15px; }
   .causefix .fixcell::before { content: 'Fix: '; font-weight: 700; color: color-mix(in srgb, var(--c) var(--cmix), #fff); }
 }
 h2 .arrow { display: inline-flex; vertical-align: middle; color: color-mix(in srgb, var(--c) var(--cmix), #fff); }
+
+.atlas-card { padding-right: var(--s3); overflow: hidden; }
+.atlas-card .atlas-thumb { margin: calc(-1 * var(--s2)) calc(-1 * var(--s3)) 6px; aspect-ratio: 16 / 7; overflow: hidden; background: #bfe6f5; }
+.atlas-card .atlas-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.atlas-card:hover .atlas-thumb img { transform: scale(1.05); }
+.detail-head.pic { position: relative; border-left: 0; padding: var(--s3); padding-right: 42%; min-height: 180px; border-radius: var(--r-lg); overflow: hidden; background: linear-gradient(90deg, var(--bg) 40%, transparent 75%), #bfe6f5; }
+.detail-head.pic .detail-cover { position: absolute; right: 0; top: 0; height: 100%; width: 55%; object-fit: cover; z-index: -1; }
+.detail-head.pic { isolation: isolate; border-top: 5px solid var(--c); }
+.detail-head.pic::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--bg) 42%, color-mix(in srgb, var(--bg) 40%, transparent) 62%, transparent 85%); }
+@media (max-width: 520px) { .detail-head.pic { padding-right: var(--s3); padding-top: 160px; } .detail-head.pic .detail-cover { width: 100%; height: 170px; } .detail-head.pic::before { background: linear-gradient(180deg, transparent 90px, var(--bg) 175px); } }

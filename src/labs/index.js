@@ -1,7 +1,6 @@
 import { h } from '../ui/dom.js';
 import { getStars, totalStars } from './gypsum/progress.js';
 import { LEVELS } from '../data/labs/gypsum.js';
-import { illus } from '../ui/illus.js';
 import { hinglish } from '../ui/state.js';
 import { TEASERS } from '../data/gamification.js';
 import { ring } from '../ui/ring.js';
@@ -21,7 +20,9 @@ function drawLabs(el) {
   const max = LEVELS.length * 3;
   const soon = () => {
     const [t, d] = TEASERS.soonLab[hinglish() ? 'hi' : 'en'];
-    return h('div', { class: 'card lab-card soon', 'aria-disabled': 'true' }, illus('flask'), h('span', { class: 'badge' }, 'Coming soon'), h('h3', null, t), h('p', { class: 'muted small' }, d));
+    return h('div', { class: 'card lab-card soon', 'aria-disabled': 'true', style: '--c:var(--set4)' },
+      h('div', { class: 'lab-cover' }, h('img', { src: 'media/covers/lab-casting.webp', alt: 'Lost-wax casting steps: wax pattern, invested ring, hot ring, molten gold pour, finished gold crown', width: 1000, height: 558, loading: 'lazy', decoding: 'async' })),
+      h('span', { class: 'badge' }, 'Coming soon · Set 4'), h('h3', null, 'Lab 2 · Dhalaai (Casting)'), h('p', { class: 'muted small' }, `${t}. ${d}`));
   };
   el.replaceChildren(h('section', { class: 'labs' },
     h('p', { class: 'eyebrow' }, 'Labs'),
@@ -29,6 +30,7 @@ function drawLabs(el) {
     h('p', { class: 'muted lead' }, 'Do the procedure, change a variable, see the result, then learn why.'),
     h('div', { class: 'lab-cards' },
       h('a', { class: 'card lab-card open', href: `#/lab/gypsum/${firstOpen(best)}`, style: '--c:var(--set7)' },
+        h('div', { class: 'lab-cover' }, h('img', { src: 'media/covers/lab-gypsum.webp', alt: 'Teal rubber bowl of gypsum paste beside a yellow stone model', width: 1000, height: 560, loading: 'lazy', decoding: 'async' })),
         h('span', { class: 'badge' }, 'Set 7 · Gypsum'),
         h('h3', null, 'Lab 1 \u00B7 Mishran'),
         h('p', { class: 'muted small' }, 'Mix plaster, stone and die stone. Change W/P, water temperature and additives, then see strength, expansion and setting time.'),

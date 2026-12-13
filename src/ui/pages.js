@@ -1,6 +1,5 @@
 import { h } from './dom.js';
 import { SETS } from '../data/sets.js';
-import { lazyRoute } from './lazy.js';
 import { mountPreview } from './previews.js';
 import { illus } from './illus.js';
 import { hinglish } from './state.js';
@@ -28,8 +27,9 @@ export function renderHome(el) {
         h('p', null, text),
         h('span', { class: 'go', 'aria-hidden': 'true' }, 'Open \u2192')));
   };
+  stage.append(h('img', { class: 'hero-img', src: 'media/covers/hero.webp', srcset: 'media/covers/hero-sm.webp 800w, media/covers/hero.webp 1376w', sizes: '(max-width: 760px) 100vw, 1200px', alt: 'Dental materials floating in a soft blue studio: stone model, mixing bowl, gold crown, denture, porcelain crown, Co-Cr framework, impression', width: 1376, height: 768, fetchpriority: 'high', decoding: 'async' }));
   el.replaceChildren(
-    h('section', { class: 'hero cine' },
+    h('section', { class: 'hero cine pic' },
       stage,
       h('div', { class: 'hero-copy' },
         h('div', { class: 'eyebrow' }, 'Padarth \u00B7 Dental Materials Lab'),
@@ -46,9 +46,7 @@ export function renderHome(el) {
       h('div', { class: 'sec-head' }, h('h2', null, 'The 10 Sets'), h('span', { class: 'muted small' }, 'Tap a Set to open its Atlas section')),
       h('div', { class: 'sets' }, SETS.map((s) =>
         h('a', { class: 'card set-tile', href: `#/atlas?set=${s.n}`, style: `--c:${s.color}` },
-          h('img', { class: 'set-ico', src: `media/icons/set${s.n}.png`, alt: '', width: 48, height: 48, loading: 'lazy', decoding: 'async' }),
-          h('span', { class: 'num' }, `SET ${s.n}`), h('h3', null, s.name), h('p', null, s.blurb))))));
-  // Three.js loads after first paint; the stage shows its gradient until the canvas is ready.
-  const stopHero = lazyRoute(stage, () => new Promise((res) => setTimeout(res, 120)).then(() => import('../three/hero.js')).then((m) => m.mountHero(stage)));
-  return () => { stopHero(); stops.forEach((f) => f()); };
+          h('div', { class: 'set-cover' }, h('img', { src: `media/covers/set${s.n}.webp`, alt: '', width: 640, height: 640, loading: 'lazy', decoding: 'async' })),
+          h('div', { class: 'set-body' }, h('span', { class: 'num' }, `SET ${s.n}`), h('h3', null, s.name), h('p', null, s.blurb)))))));
+  return () => { stops.forEach((f) => f()); };
 }
