@@ -97,6 +97,11 @@ export function recordAnswer(q, correct, { practice = false } = {}) {
   });
 }
 
+// Called when a Lab Disaster case is solved. Points 10-100 become 5-20 XP.
+export function recordCase(points) {
+  return award(Math.round(5 + (Math.max(0, Math.min(100, points)) / 100) * 15), {});
+}
+
 // Called when a Quick 10 round ends.
 export function recordRound(mode, score, total) {
   const perfect = mode === 'quick' && total === 10 && score === 10;

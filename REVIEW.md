@@ -49,3 +49,7 @@ About 70 explanations that only repeated the answer were rewritten as a short re
 - Soldering and tests: oxide films block solder wetting; fluoride flux dissolves chromium oxide; titanium needs argon for laser welding; the beam melts only a shallow depth; pycnometry is mass over displaced volume; pickling removes oxide and flux residue.
 - Bonding: DBA hydrophilic end wets dentin and hydrophobic end bonds resin; HEMA is small and volatile.
 - Also: Rockwell hardness measures indenter depth; sticky wax holds parts rigid for joining; heavy body silicone resists running into the defect and airway in cleft palate impressions; acrylic has low surface energy, so enamel wets better than acrylic.
+
+## Lab Disaster cases (`src/data/disasters.js`, added 2026-12-14)
+
+All 12 cases are standard textbook teaching and marked `reviewed:false`. Please check especially: back-pressure porosity fix (pattern about 6 mm from ring end), alginate "pour within about 12 minutes", slow acrylic cure "74 °C for about 8 hours", addition silicone "wait about an hour before pouring" (varies by brand).

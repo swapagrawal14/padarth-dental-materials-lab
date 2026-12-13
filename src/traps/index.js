@@ -32,6 +32,7 @@ export function renderTraps(el, { query = {} } = {}) {
       h('p', { class: 'lead' }, 'MDS-style bouncers with instant explanations. Questions are PYQ-style, written from the cheat codes.'),
       h('div', { class: 'modes' },
         card('quick', 'Quick 10', 'Ten random questions from all Sets.'),
+        h('a', { class: 'card mode dz-mode', href: '#/disaster' }, h('h3', null, 'Lab Disaster'), h('p', null, 'Detective game: catch the culprit behind a failed case.'), h('span', { class: 'best small muted' }, 'Play')),
         card('mock', 'Mock test', '25 questions, 15 minutes on the clock. Exam feel.'),
         card('bouncer', 'Bouncers only', `The ${TRAPS.filter((q) => q.bouncer).length} TRAP lines from the cheat codes.`),
         card('wrong', 'Wrong-only retry', wrongCount ? `${wrongCount} question${wrongCount > 1 ? 's' : ''} to fix.` : 'Retry what you got wrong.', null, !wrongCount)),
