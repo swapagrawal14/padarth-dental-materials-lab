@@ -257,3 +257,7 @@ html[data-theme="dark"] .stamp { background: rgba(6,18,38,.85); }
 .bz-badge { width: 84px; height: 84px; border-radius: 22px; display: grid; place-items: center; font: 900 28px/1 var(--display); color: #fff; background: rgba(255,255,255,.18); border: 2px solid rgba(255,255,255,.4); }
 @media (min-width: 561px) { .bz-badge { width: 120px; height: 90px; } }
 @media (prefers-reduced-motion: reduce) { .bz-mini, .bz-ring.low { animation: none; } }
+.bz-card { background: linear-gradient(180deg, #ffffff, #f3faff); }
+html[data-theme="dark"] .bz-card { background: linear-gradient(180deg, #0f2547, #0a1b36); }
+.bz-card.under { opacity: 1; filter: brightness(.97); }
+.dz-banner { margin: 6px 0; } .dz-banner + .revision { margin-top: 18px; }
