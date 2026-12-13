@@ -1,7 +1,7 @@
 // Stress-strain explorer: six teaching curves, tap a point to label it, shade resilience and toughness.
 import { h } from '../ui/dom.js';
 import { STRESS, STRESS_POINTS, STRESS_NOTE, STRESS_REMEMBER } from '../data/graphs.js';
-import { setupCanvas, plotBox, axes, sample, C, D, FONT } from './canvas.js';
+import { setupCanvas, plotBox, axes, sample, areaUnder, C, D, FONT } from './canvas.js';
 import { rememberBox } from './remember.js';
 
 export function stressGraph() {
@@ -39,7 +39,8 @@ export function stressGraph() {
       ctx.fillStyle = D('#5b4a8a'); ctx.font = `600 12px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
       ctx.fillText('Ghamandi Kid', tx(b, e[0]) + 6, ty(b, e[1]) - 14);
     }
-    line(m, D(m.color), 3.5);
+    if (/^#[0-9a-f]{6}$/i.test(D(m.color))) areaUnder(ctx, sample(m.points).map((p) => [tx(b, p[0]), ty(b, p[1])]), ty(b, 0), D(m.color));
+    ctx.save(); ctx.shadowColor = D(m.color); ctx.shadowBlur = 10; line(m, D(m.color), 3.5); ctx.restore();
     if (m === cer) {
       const e = m.points[m.marks.pl];
       ctx.fillStyle = D(m.color); ctx.font = `600 12px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
@@ -62,7 +63,8 @@ export function stressGraph() {
       ctx.fillStyle = C.surface; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(lab, lx + 7, ly + 12);
     }
   }
-  const view = setupCanvas(canvas, draw, (x, y) => {
+  const view = setupCanvas(canvas, draw, (x, y, type) => {
+    if (type === 'pointermove' && !st.point) return;
     const b = plotBox(canvas.getBoundingClientRect().width, canvas.getBoundingClientRect().height); const m = cur();
     let best = null; let bd = Infinity;
     for (const k of STRESS_POINTS) {
@@ -86,7 +88,7 @@ export function stressGraph() {
     view.redraw();
   }
   const picks = h('div', { class: 'chips', role: 'group', 'aria-label': 'Material' }, STRESS.map((m) =>
-    h('button', { type: 'button', class: 'chip', 'data-id': m.id, onclick: () => { st.id = m.id; st.point = null; update(); } }, m.name)));
+    h('button', { type: 'button', class: 'chip', 'data-id': m.id, onclick: () => { st.id = m.id; st.point = null; update(); view.play(700); } }, m.name)));
   const marks = h('div', { class: 'chips', role: 'group', 'aria-label': 'Labelled points' }, STRESS_POINTS.map((k) =>
     h('button', { type: 'button', class: 'chip', 'data-key': k.key, onclick: () => select(k.key) }, k.label.replace(' (UTS)', ''))));
   const resBtn = h('button', { type: 'button', class: 'chip tog res', onclick: () => { st.res = !st.res; update(); } }, 'Resilience (gadda)');

@@ -14,32 +14,71 @@ export const D = (hex) => {
 };
 export const FONT = 'Inter, system-ui, sans-serif';
 
-// draw(ctx, w, h) gets CSS pixels. onPoint(x, y) gets CSS pixel coords of a tap.
+// draw(ctx, w, h) gets CSS pixels. onPoint(x, y) gets CSS pixel coords of a tap, and of a drag while pressed.
+// Curves "draw in" with a left-to-right wipe when the canvas first scrolls into view; call play() to replay it.
+const reduce = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 export function setupCanvas(canvas, draw, onPoint) {
   const ctx = canvas.getContext('2d');
-  let w = 0; let h = 0;
+  let w = 0; let h = 0; let prog = reduce() ? 1 : 0; let raf = 0; let pressed = false;
+  function grid(b) {
+    ctx.save(); ctx.strokeStyle = C.line; ctx.globalAlpha = 0.55; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
+    for (let i = 1; i < 5; i++) { const y = Math.round(b.y + (b.h * i) / 5) + 0.5; ctx.beginPath(); ctx.moveTo(b.x, y); ctx.lineTo(b.x + b.w, y); ctx.stroke(); }
+    for (let i = 1; i < 6; i++) { const x = Math.round(b.x + (b.w * i) / 6) + 0.5; ctx.beginPath(); ctx.moveTo(x, b.y); ctx.lineTo(x, b.y + b.h); ctx.stroke(); }
+    ctx.restore();
+  }
   function redraw() {
     const r = canvas.getBoundingClientRect();
     if (!r.width || !r.height) return;
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
     w = r.width; h = r.height;
     const bw = Math.round(w * dpr); const bh = Math.round(h * dpr);
     if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
     ctx.setTransform(bw / w, 0, 0, bh / h, 0, 0);
     ctx.clearRect(0, 0, w, h);
+    grid(plotBox(w, h));
+    ctx.save();
+    if (prog < 1) { const e = 1 - Math.pow(1 - prog, 3); ctx.beginPath(); ctx.rect(0, 0, 44 + e * (w - 44) + 2, h); ctx.clip(); }
     draw(ctx, w, h);
+    ctx.restore();
+  }
+  function play(ms = 900) {
+    if (reduce()) { prog = 1; redraw(); return; }
+    cancelAnimationFrame(raf); prog = 0; const t0 = performance.now();
+    const step = (t) => { prog = Math.min(1, (t - t0) / ms); redraw(); if (prog < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
   }
   const ro = new ResizeObserver(redraw);
   ro.observe(canvas);
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); play(); } }, { threshold: 0.35 });
+  io.observe(canvas);
   document.addEventListener('padarth-theme', redraw);
-  const down = (e) => {
-    if (!onPoint) return;
-    const r = canvas.getBoundingClientRect();
-    onPoint(e.clientX - r.left, e.clientY - r.top);
-  };
+  const at = (e) => { const r = canvas.getBoundingClientRect(); onPoint(e.clientX - r.left, e.clientY - r.top, e.type); };
+  const down = (e) => { if (!onPoint) return; pressed = true; at(e); };
+  const move = (e) => { if (onPoint && pressed) at(e); };
+  const up = () => { pressed = false; };
   canvas.addEventListener('pointerdown', down);
+  canvas.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up);
   redraw();
-  return { redraw, destroy() { ro.disconnect(); document.removeEventListener('padarth-theme', redraw); canvas.removeEventListener('pointerdown', down); } };
+  return { redraw, play, destroy() { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener('padarth-theme', redraw); canvas.removeEventListener('pointerdown', down); canvas.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); } };
+}
+
+// Smoothly tween a number (used by sliders and chips). Returns a cancel function.
+export function tween(from, to, ms, onStep) {
+  if (reduce()) { onStep(to); return () => {}; }
+  let raf = 0; const t0 = performance.now();
+  const step = (t) => { const k = Math.min(1, (t - t0) / ms); const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; onStep(from + (to - from) * e); if (k < 1) raf = requestAnimationFrame(step); };
+  raf = requestAnimationFrame(step);
+  return () => cancelAnimationFrame(raf);
+}
+
+// Soft gradient fill under a sampled curve (pts in canvas pixels).
+export function areaUnder(ctx, pts, baseY, color) {
+  if (!pts.length) return;
+  const g = ctx.createLinearGradient(0, Math.min(...pts.map((p) => p[1])), 0, baseY);
+  g.addColorStop(0, color + '55'); g.addColorStop(1, color + '00');
+  ctx.beginPath(); ctx.moveTo(pts[0][0], baseY); pts.forEach((p) => ctx.lineTo(p[0], p[1])); ctx.lineTo(pts[pts.length - 1][0], baseY); ctx.closePath();
+  ctx.fillStyle = g; ctx.fill();
 }
 
 // Plot box inside the canvas leaving room for axis labels.

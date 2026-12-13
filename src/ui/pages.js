@@ -4,6 +4,7 @@ import { mountPreview } from './previews.js';
 import { illus } from './illus.js';
 import { hinglish } from './state.js';
 import { TEASERS } from '../data/gamification.js';
+import { TOPICS } from '../data/materials/index.js';
 
 export function renderNotFound(el) {
   const t = TEASERS.notFound[hinglish() ? 'hi' : 'en'];
@@ -38,6 +39,8 @@ export function renderHome(el) {
         h('div', { class: 'hero-cta' },
           h('a', { class: 'btn', href: '#/labs' }, 'Enter the lab'),
           h('a', { class: 'btn ghost', href: '#/atlas' }, 'Open the Atlas')))),
+    revision(),
+    marquee(),
     h('section', { class: 'big3' },
       feat('#/labs', 'labs', '#3f6e78', 'Labs', 'Mix, cast and cure with the variables in your hands.'),
       feat('#/traps', 'traps', '#c0504d', 'Traps', 'MDS-style bouncers with instant explanations.'),
@@ -49,4 +52,29 @@ export function renderHome(el) {
           h('div', { class: 'set-cover' }, h('img', { src: `media/covers/set${s.n}.webp`, alt: '', width: 640, height: 640, loading: 'lazy', decoding: 'async' })),
           h('div', { class: 'set-body' }, h('span', { class: 'num' }, `SET ${s.n}`), h('h3', null, s.name), h('p', null, s.blurb)))))));
   return () => { stops.forEach((f) => f()); };
+}
+
+// "Aaj ka Revision": one Atlas topic a day, same for everyone on a given date.
+function revision() {
+  const d = new Date(); const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  const t = TOPICS[day % TOPICS.length]; const s = SETS.find((x) => x.n === t.set); const hi = hinglish();
+  return h('section', { class: 'revision card', style: `--c:${s.color}` },
+    h('div', { class: 'rev-img' }, h('img', { src: `media/topics/${t.id}.webp`, alt: '', width: 720, height: 402, loading: 'lazy', decoding: 'async' })),
+    h('div', { class: 'rev-body' },
+      h('p', { class: 'eyebrow' }, hi ? 'Aaj ka Revision' : "Today's revision"),
+      h('h2', null, t.title),
+      h('p', { class: 'nick' }, t.nickname),
+      h('p', { class: 'rev-tip' }, hi ? t.tip.hi : t.tip.en),
+      h('div', { class: 'hero-cta' },
+        h('a', { class: 'btn', href: `#/atlas/${t.id}` }, hi ? 'Padho' : 'Read it'),
+        h('a', { class: 'btn ghost', href: `#/traps?mode=set&set=${t.set}` }, hi ? 'Test lo' : 'Test yourself'))));
+}
+
+// Endless strip of topic images; tap one to open it. Paused for reduced motion.
+function marquee() {
+  const item = (t) => h('a', { class: 'mq-item', href: `#/atlas/${t.id}`, title: t.title },
+    h('img', { src: `media/topics/${t.id}.webp`, alt: '', width: 240, height: 134, loading: 'lazy', decoding: 'async' }), h('span', null, t.title));
+  const row = TOPICS.map(item);
+  return h('section', { class: 'marquee', 'aria-label': 'All Atlas topics' },
+    h('div', { class: 'mq-track' }, row, TOPICS.map((t) => { const a = item(t); a.setAttribute('aria-hidden', 'true'); a.tabIndex = -1; return a; })));
 }

@@ -35,11 +35,12 @@ export function runQuiz(el, { questions, onDone, onExit, practice = false }) {
         done && k === q.answer ? h('span', { class: 'sr' }, ' (correct answer)') : null);
     });
     const hi = hinglish();
-    const root = h('section', { class: 'trap-quiz', style: `--c:${s.color}` },
+    const root = h('section', { class: `trap-quiz${done ? (ok ? ' is-ok' : ' is-bad') : ''}`, style: `--c:${s.color}` },
       h('div', { class: 'quiz-top' },
         h('button', { type: 'button', class: 'btn ghost', onclick: onExit }, 'Quit'),
         h('span', { class: 'progress', role: 'status' }, `Question ${i + 1} of ${questions.length}`)),
       h('div', { class: 'bar', 'aria-hidden': 'true' }, h('i', { style: `width:${(i / questions.length) * 100}%` })),
+      h('div', { class: 'q-cover', 'aria-hidden': 'true' }, h('img', { src: `media/topics/${q.atlasId}.webp`, alt: '', width: 720, height: 402, decoding: 'async' })),
       h('div', { class: 'tags' },
         h('span', { class: 'set-tag' }, `Set ${s.n} · ${s.name}`),
         h('span', { class: 'badge pyq' }, 'PYQ-style'),
