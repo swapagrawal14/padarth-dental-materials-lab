@@ -6,6 +6,7 @@ import { renderGraphs } from './graphs/index.js';
 import { renderCards } from './cards/index.js';
 import { renderDisaster } from './disaster/index.js';
 import { renderBlitz } from './blitz/index.js';
+import { renderBoss } from './boss/index.js';
 import { lazyRoute } from './ui/lazy.js';
 import { renderMe } from './ui/me.js';
 import { initTheme } from './ui/theme.js';
@@ -37,6 +38,7 @@ function route() {
   else if (section === 'traps' && parts.length === 1) cleanup = renderTraps(main, { query });
   else if (section === 'graphs' && parts.length === 1) cleanup = renderGraphs(main);
   else if (section === 'blitz' && parts.length === 1) cleanup = renderBlitz(main);
+  else if (section === 'boss' && parts.length === 1) cleanup = renderBoss(main);
   else if (section === 'disaster' && parts.length === 1) cleanup = renderDisaster(main);
   else if (section === 'cards' && parts.length === 1) cleanup = renderCards(main);
   else if (section === 'me' && parts.length === 1) cleanup = renderMe(main);

@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-v0.4-1f6bff?style=flat-square">
+  <img alt="version" src="https://img.shields.io/badge/version-v0.5-1f6bff?style=flat-square">
   <img alt="three.js" src="https://img.shields.io/badge/three.js-3D%20labs-0b1d3a?style=flat-square">
   <img alt="no tracking" src="https://img.shields.io/badge/tracking-none-17a673?style=flat-square">
   <img alt="phone first" src="https://img.shields.io/badge/phone-first-22c3ee?style=flat-square">
@@ -38,6 +38,7 @@
 | 🎯 | **Traps** | 87 PYQ-style bouncers with a real "why" for every answer. Modes: Quick 10, **Mock test** (25 questions, 15 minute clock), Set-wise, Wrong-only retry and Bouncers only. |
 | 🕵️ | **Lab Disaster** | A detective game. A failed case comes back from the lab (rounded margins, a pitted model, a filling that pushed up). Open clues, catch the culprit, pick the fix. 12 cases, 5 per run, 3 lives, ranks up to *Lab ka Sherlock*. |
 | ⚡ | **Swipe Blitz** | 60 seconds of true or false. Swipe right for true, left for false; three in a row raises the multiplier up to x4. Misses are shown with the right answer at the end. |
+| 👾 | **Set Boss Battles** | Pick a Set and fight its boss (*Gypsum Golem*, *Alginate Hydra* and eight more). Boss HP bar, 3 hearts, 20 seconds a question, combo damage, and three one-time power-ups: 50/50, Shield and Hint. Questions come from that Set's Traps and Atlas key facts. Stars by hearts left; beaten bosses light up on the boss map. |
 | 🃏 | **Flashcards** | 82 cards built from the Atlas key facts. Tap to flip, then *Yaad tha* or *Bhool gayi*. Forgotten cards come back in the same session; known ones come back after 1, 2, 4, 8 and 16 days. |
 | 📈 | **Graphs** | Curves draw themselves as you scroll. Pick a material on the stress-strain explorer (resilience *gadda*, toughness *wrestler*), shake the ketchup on viscosity, **drag on the graph** to change gypsum W/P, compare CTE. |
 | 🔥 | **Aaj ka Revision** | One topic a day on the home screen, with its mnemonic and a one-tap test. |

@@ -34,6 +34,7 @@ export function renderTraps(el, { query = {} } = {}) {
         card('quick', 'Quick 10', 'Ten random questions from all Sets.'),
         h('a', { class: 'card mode dz-mode', href: '#/disaster' }, h('h3', null, 'Lab Disaster'), h('p', null, 'Detective game: catch the culprit behind a failed case.'), h('span', { class: 'best small muted' }, 'Play')),
         h('a', { class: 'card mode dz-mode', href: '#/blitz' }, h('h3', null, 'Swipe Blitz'), h('p', null, '60 seconds of true or false. Swipe, combo, beat your best.'), h('span', { class: 'best small muted' }, 'Play')),
+        h('a', { class: 'card mode dz-mode', href: '#/boss' }, h('h3', null, 'Set Boss Battles'), h('p', null, 'Pick a Set, beat its boss: HP bar, 3 hearts, combos and power-ups.'), h('span', { class: 'best small muted' }, 'Fight')),
         card('mock', 'Mock test', '25 questions, 15 minutes on the clock. Exam feel.'),
         card('bouncer', 'Bouncers only', `The ${TRAPS.filter((q) => q.bouncer).length} TRAP lines from the cheat codes.`),
         card('wrong', 'Wrong-only retry', wrongCount ? `${wrongCount} question${wrongCount > 1 ? 's' : ''} to fix.` : 'Retry what you got wrong.', null, !wrongCount)),

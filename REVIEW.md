@@ -53,3 +53,10 @@ About 70 explanations that only repeated the answer were rewritten as a short re
 ## Lab Disaster cases (`src/data/disasters.js`, added 2026-12-14)
 
 All 12 cases are standard textbook teaching and marked `reviewed:false`. Please check especially: back-pressure porosity fix (pattern about 6 mm from ring end), alginate "pour within about 12 minutes", slow acrylic cure "74 °C for about 8 hours", addition silicone "wait about an hour before pouring" (varies by brand).
+
+## Set Boss Battles (`src/boss/logic.js`, `src/data/bosses.js`, added 2026-12-14)
+
+No new facts were added. Questions are the existing Traps of the Set plus Atlas key facts turned into "which value fits this label?" questions (facts flagged under review are left out). Please check:
+- Fact-question distractors are values of other Atlas key facts (same Set first, then other Sets), filtered so the labels and values share no word (element symbols such as Cr, Ni and Ti count as the element name) and numbers only face numbers. Close calls that can still appear: "Cobalt-chromium: Passivity from?" may list "Corrosion resistance" as a wrong option, and "Stainless steel 18-8: Ni role?" or "Ti role?" may list "Chromium oxide layer". Confirm none of the wrong options reads as also correct.
+- Hint power-up: for a Trap it shows the Atlas key fact of the same topic that shares the most words with the question; for an Atlas fact question it shows the topic mnemonic instead (the fact itself is the answer). Some hints nearly give the answer away; that is by design for a one-time power-up.
+- Boss names and taunts (Brittle Behemoth, Chrome Colossus, Alginate Hydra, Porosity Phantom, Monomer Kraken, Porcelain Pharaoh, Gypsum Golem, Amalgam Ogre, Flux Fiend, Bonding Basilisk) are game copy, not facts. Confirm tone of the Hinglish taunts.
